@@ -1,0 +1,78 @@
+name: Publish Datasette artifacts
+
+# Build campaign-finance.db + metadata.yaml on every push to main and attach them
+# to a rolling GitHub Release ("latest"). Readers point Datasette Lite at the
+# Release asset (link in README) for a full SQL interface in the browser.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/processed/campaign-finance/*.csv"
+      - "docs/data-dictionary.md"
+      - "scripts/publish.py"
+      - ".github/workflows/publish.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write  # to create / update the Release
+
+# Two pushes in quick succession would race on deleting and recreating the
+# rolling "latest" release; queue them instead.
+concurrency:
+  group: publish-latest
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v8.1.0
+        with:
+          enable-cache: true
+
+      - name: Sync deps
+        run: uv sync
+
+      # No fetch, no rebuild: publish.py reads the committed CSVs.
+      - name: Build campaign-finance.db + metadata.yaml
+        run: uv run python -m scripts.pipeline publish
+
+      - name: Show sizes
+        run: ls -lh data/processed/campaign-finance.db data/processed/metadata.yaml data/processed/campaign-finance-excel.zip
+
+      - name: Write release notes
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+          REPO: ${{ github.repository }}
+        # Heredoc into a file keeps Markdown out of the workflow YAML.
+        run: |
+          cat > release-notes.md <<'NOTES_EOF'
+          Auto-built City of Boulder campaign finance dataset, 2015-2026.
+
+          **Files**
+          - `campaign-finance.db` — one SQLite file: `contributions`, `expenditures` (amendments resolved), the `*_as_filed` tables, `committees`, `statements`, `committee_crosswalk`, `provenance`, and the views `contributions_with_committee` and `committee_results`.
+          - `metadata.yaml` — Datasette annotations: per-column docs, facets, canned queries.
+          - `campaign-finance-excel.zip` — the CSVs saved as UTF-8 with a byte-order mark, so they open in Excel by double-click.
+
+          **Open in Datasette Lite (no install):**
+          https://lite.datasette.io/?url=https://github.com/__REPO__/releases/download/latest/campaign-finance.db&metadata=https://github.com/__REPO__/releases/download/latest/metadata.yaml
+
+          Source commit: __SHA__
+          NOTES_EOF
+          sed -i "s|__SHA__|$COMMIT_SHA|g; s|__REPO__|$REPO|g" release-notes.md
+          cat release-notes.md
+
+      - name: Upload to "latest" Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag 2>/dev/null || true
+          gh release create latest \
+            --title "Latest campaign finance dataset" \
+            --notes-file release-notes.md \
+            data/processed/campaign-finance.db \
+            data/processed/metadata.yaml \
+            data/processed/campaign-finance-excel.zip

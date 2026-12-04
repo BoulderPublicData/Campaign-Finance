@@ -1,0 +1,55 @@
+name: tests
+
+# Runs the pytest suite, ruff, and the reconciliation check on every push and
+# pull request. Hermetic: no network; reads only committed files.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        # The floor (requires-python, .python-version) and the latest supported release.
+        python-version: ["3.11", "3.13"]
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v8.1.0
+        with:
+          enable-cache: true
+
+      - name: Sync deps (the default `dev` group brings pytest + ruff)
+        run: uv sync
+
+      - name: Lint (ruff)
+        run: uv run ruff check --output-format=github .
+
+      - name: Format check (ruff)
+        run: uv run ruff format --check .
+
+      - name: Run pytest
+        run: uv run pytest -v --tb=short
+
+      - name: Check hashes of the originals
+        if: matrix.python-version == '3.11'
+        run: uv run python -m scripts.fetch --verify
+
+      - name: Rebuild from the originals and check nothing changed
+        # The committed tables must be exactly what the committed originals produce.
+        if: matrix.python-version == '3.11'
+        run: |
+          uv run python -m scripts.pipeline --skip-fetch
+          git diff --exit-code -- data/processed data/audit
