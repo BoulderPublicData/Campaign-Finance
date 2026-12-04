@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# HTTP CA bundle built at run time (scripts/http.py)
+.cache/
+
+# Datasette artifacts: built by scripts/publish.py and attached to the "latest"
+# GitHub Release by .github/workflows/publish.yml. Never committed.
+data/processed/campaign-finance.db
+data/processed/metadata.yaml
+data/processed/campaign-finance-excel.zip
+
+.DS_Store

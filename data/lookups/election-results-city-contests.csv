@@ -1,0 +1,217 @@
+election_year,contest,office,option,votes,source_file,measure,election_results_commit
+2015,City of Boulder Council Candidates,council,Aaron Brockett,10213,2015-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Council Candidates,council,Bill Rigler,5644,2015-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Council Candidates,council,Bob Yates,12242,2015-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Council Candidates,council,Cha Cha Spinrad,2016,2015-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Council Candidates,council,Cindy Carlisle,8861,2015-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Council Candidates,council,Comrade Keith Percy,901,2015-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Council Candidates,council,Don Cote,5822,2015-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Council Candidates,council,Edward Jabari,1846,2015-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Council Candidates,council,Jan Burton,8986,2015-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Council Candidates,council,Jared Kaszuba,1534,2015-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Council Candidates,council,Julianne McCabe,4000,2015-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Council Candidates,council,Jyotsna Raj,6444,2015-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Council Candidates,council,Leonard May,6705,2015-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Council Candidates,council,Lisa Morzel,10810,2015-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Council Candidates,council,Michael Kruteck,8819,2015-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Council Candidates,council,Suzanne Jones,11294,2015-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Council Candidates,council,Tim Plass,8109,2015-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,CITY OF BOULDER BALLOT ISSUE 2N,measure,No,12131,2015-coordinated-boulder-county.csv,2N,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,CITY OF BOULDER BALLOT ISSUE 2N,measure,Yes,16132,2015-coordinated-boulder-county.csv,2N,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Ballot Question 2O,measure,No,7671,2015-coordinated-boulder-county.csv,2O,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Ballot Question 2O,measure,Yes,19153,2015-coordinated-boulder-county.csv,2O,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Ballot Question 2P,measure,No,6399,2015-coordinated-boulder-county.csv,2P,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Ballot Question 2P,measure,Yes,21636,2015-coordinated-boulder-county.csv,2P,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Ballot Question 2Q,measure,No,2269,2015-coordinated-boulder-county.csv,2Q,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Ballot Question 2Q,measure,Yes,23159,2015-coordinated-boulder-county.csv,2Q,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Ballot Question 2R,measure,No,14955,2015-coordinated-boulder-county.csv,2R,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Ballot Question 2R,measure,Yes,12336,2015-coordinated-boulder-county.csv,2R,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Ballot Question No. 300,measure,No,17956,2015-coordinated-boulder-county.csv,300,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Ballot Question No. 300,measure,Yes,10938,2015-coordinated-boulder-county.csv,300,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Ballot Question No. 301,measure,No,17741,2015-coordinated-boulder-county.csv,301,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2015,City of Boulder Ballot Question No. 301,measure,Yes,11077,2015-coordinated-boulder-county.csv,301,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2016,CITY OF BOULDER BALLOT ISSUE 2H  SUGAR SWEETENED BEVERAGE PRODUCT DISTRIBUTION TAX,measure,No,28021,2016-general-boulder-county.csv,2H,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2016,CITY OF BOULDER BALLOT ISSUE 2H  SUGAR SWEETENED BEVERAGE PRODUCT DISTRIBUTION TAX,measure,Yes,32767,2016-general-boulder-county.csv,2H,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2016,"City of Boulder Ballot Question 2I  Clarify and Amend Blue Line, Water Not Supplied West of Line",measure,No,11066,2016-general-boulder-county.csv,2I,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2016,"City of Boulder Ballot Question 2I  Clarify and Amend Blue Line, Water Not Supplied West of Line",measure,Yes,40149,2016-general-boulder-county.csv,2I,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2016,City of Boulder Ballot Question 2J  Provide Insurance Benefits for Council Members,measure,No,21636,2016-general-boulder-county.csv,2J,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2016,City of Boulder Ballot Question 2J  Provide Insurance Benefits for Council Members,measure,Yes,33195,2016-general-boulder-county.csv,2J,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2016,City of Boulder Ballot Question 302  Qualifications of Council Members,measure,No,21961,2016-general-boulder-county.csv,302,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2016,City of Boulder Ballot Question 302  Qualifications of Council Members,measure,Yes,31951,2016-general-boulder-county.csv,302,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,City of Boulder Council Candidates,council,Adam Swetlik,1940,2017-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,City of Boulder Council Candidates,council,Bill Rigler,8742,2017-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,City of Boulder Council Candidates,council,Camilo Casas,1100,2017-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,City of Boulder Council Candidates,council,Cindy Carlisle,12359,2017-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,City of Boulder Council Candidates,council,Ed Byrne,7143,2017-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,City of Boulder Council Candidates,council,Eric Budd,8600,2017-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,City of Boulder Council Candidates,council,Jan Burton,11273,2017-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,City of Boulder Council Candidates,council,Jill Adler Grano,13496,2017-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,City of Boulder Council Candidates,council,John Gerstle,11535,2017-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,City of Boulder Council Candidates,council,Mark McIntyre,10373,2017-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,City of Boulder Council Candidates,council,Mary Dolores Young,14956,2017-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,City of Boulder Council Candidates,council,Matt Benjamin,7561,2017-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,City of Boulder Council Candidates,council,Mirabai Kuk Nagle,12659,2017-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,City of Boulder Council Candidates,council,Sam Weaver,14545,2017-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,CITY OF BOULDER BALLOT ISSUE 2L,measure,No,14807,2017-coordinated-boulder-county.csv,2L,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,CITY OF BOULDER BALLOT ISSUE 2L,measure,Yes,15852,2017-coordinated-boulder-county.csv,2L,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,CITY OF BOULDER BALLOT ISSUE 2M,measure,No,5417,2017-coordinated-boulder-county.csv,2M,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,CITY OF BOULDER BALLOT ISSUE 2M,measure,Yes,25438,2017-coordinated-boulder-county.csv,2M,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,CITY OF BOULDER BALLOT ISSUE 2N,measure,No,8280,2017-coordinated-boulder-county.csv,2N,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,CITY OF BOULDER BALLOT ISSUE 2N,measure,Yes,21433,2017-coordinated-boulder-county.csv,2N,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,City of Boulder Ballot Question 2O,measure,No,5084,2017-coordinated-boulder-county.csv,2O,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,City of Boulder Ballot Question 2O,measure,Yes,24423,2017-coordinated-boulder-county.csv,2O,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,City of Boulder Ballot Question 2P,measure,No,16286,2017-coordinated-boulder-county.csv,2P,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,City of Boulder Ballot Question 2P,measure,Yes,12534,2017-coordinated-boulder-county.csv,2P,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,City of Boulder Ballot Question 2Q,measure,No,9014,2017-coordinated-boulder-county.csv,2Q,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2017,City of Boulder Ballot Question 2Q,measure,Yes,19400,2017-coordinated-boulder-county.csv,2Q,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2018,City of Boulder Ballot Issue 2C - Imposition of Oil and Gas Pollution Tax,measure,No,12627,2018-general-boulder-county.csv,2C,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2018,City of Boulder Ballot Issue 2C - Imposition of Oil and Gas Pollution Tax,measure,Yes,39366,2018-general-boulder-county.csv,2C,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2018,City of Boulder Ballot Issue 2D - Authorize Retention of All Sugar-Sweetened Beverages Tax Revenue,measure,No,19288,2018-general-boulder-county.csv,2D,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2018,City of Boulder Ballot Issue 2D - Authorize Retention of All Sugar-Sweetened Beverages Tax Revenue,measure,Yes,34953,2018-general-boulder-county.csv,2D,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2018,City of Boulder Ballot Question 2E - Charter Amendments for Initiative  Referendum and Recall Processes,measure,No,17980,2018-general-boulder-county.csv,2E,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2018,City of Boulder Ballot Question 2E - Charter Amendments for Initiative  Referendum and Recall Processes,measure,Yes,27940,2018-general-boulder-county.csv,2E,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2018,City of Boulder Ballot Question 2F - Charter Amendment for Initiative Petition Signature Verification,measure,No,11002,2018-general-boulder-county.csv,2F,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2018,City of Boulder Ballot Question 2F - Charter Amendment for Initiative Petition Signature Verification,measure,Yes,37315,2018-general-boulder-county.csv,2F,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2018,City of Boulder Ballot Question 2G - Charter Amendment Related to Electronic and Online Petitions,measure,No,14363,2018-general-boulder-county.csv,2G,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2018,City of Boulder Ballot Question 2G - Charter Amendment Related to Electronic and Online Petitions,measure,Yes,35465,2018-general-boulder-county.csv,2G,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2018,City of Boulder Ballot Question 2H - Charter Amendment Related to Advisory Commissions,measure,No,10211,2018-general-boulder-county.csv,2H,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2018,City of Boulder Ballot Question 2H - Charter Amendment Related to Advisory Commissions,measure,Yes,38495,2018-general-boulder-county.csv,2H,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2018,City of Boulder Ballot Question 2I - Charter Amendment for Planning Department Budget Recommendations,measure,No,17362,2018-general-boulder-county.csv,2I,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2018,City of Boulder Ballot Question 2I - Charter Amendment for Planning Department Budget Recommendations,measure,Yes,28826,2018-general-boulder-county.csv,2I,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2019,City of Boulder Council Candidates,council,Aaron Brockett,15779,2019-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2019,City of Boulder Council Candidates,council,Adam Swetlik,14442,2019-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2019,City of Boulder Council Candidates,council,Andy Celani,2438,2019-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2019,City of Boulder Council Candidates,council,Benita Duran,11576,2019-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2019,City of Boulder Council Candidates,council,Bob Yates,17508,2019-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2019,City of Boulder Council Candidates,council,Brian Dolan,10855,2019-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2019,City of Boulder Council Candidates,council,Corina Julca,11048,2019-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2019,City of Boulder Council Candidates,council,Gala Wilhelmina Orba,1852,2019-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2019,City of Boulder Council Candidates,council,Junie Joseph,17322,2019-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2019,City of Boulder Council Candidates,council,Mark McIntyre,13493,2019-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2019,City of Boulder Council Candidates,council,Mark Wallach,14173,2019-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2019,City of Boulder Council Candidates,council,Nikki McCord,4207,2019-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2019,City of Boulder Council Candidates,council,Paul Cure,4046,2019-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2019,City of Boulder Council Candidates,council,Rachel Friend,17230,2019-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2019,City of Boulder Council Candidates,council,Susan Peterson,12961,2019-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2019,City of Boulder Ballot Issue 2G,measure,No,6930,2019-coordinated-boulder-county.csv,2G,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2019,City of Boulder Ballot Issue 2G,measure,Yes,27159,2019-coordinated-boulder-county.csv,2G,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2019,City of Boulder Ballot Issue 2H,measure,No,4867,2019-coordinated-boulder-county.csv,2H,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2019,City of Boulder Ballot Issue 2H,measure,Yes,29450,2019-coordinated-boulder-county.csv,2H,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2019,City of Boulder Ballot Issue 2I,measure,No,10386,2019-coordinated-boulder-county.csv,2I,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2019,City of Boulder Ballot Issue 2I,measure,Yes,23358,2019-coordinated-boulder-county.csv,2I,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2020,City Of Boulder Ballot Issue 2B,measure,No,23736,2020-general-boulder-county.csv,2B,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2020,City Of Boulder Ballot Issue 2B,measure,Yes,33613,2020-general-boulder-county.csv,2B,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2020,City of Boulder Ballot Question 2C,measure,No,25821,2020-general-boulder-county.csv,2C,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2020,City of Boulder Ballot Question 2C,measure,Yes,29456,2020-general-boulder-county.csv,2C,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2020,City of Boulder Ballot Question 2D,measure,No,23988,2020-general-boulder-county.csv,2D,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2020,City of Boulder Ballot Question 2D,measure,Yes,31751,2020-general-boulder-county.csv,2D,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2020,City of Boulder Ballot Question 2E,measure,No,11972,2020-general-boulder-county.csv,2E,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2020,City of Boulder Ballot Question 2E,measure,Yes,42784,2020-general-boulder-county.csv,2E,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2020,City of Boulder Ballot Question 2F,measure,No,8268,2020-general-boulder-county.csv,2F,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2020,City of Boulder Ballot Question 2F,measure,Yes,46257,2020-general-boulder-county.csv,2F,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,City of Boulder Council Candidates,council,Dan Williams,13614,2021-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,City of Boulder Council Candidates,council,David Takahashi,8429,2021-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,City of Boulder Council Candidates,council,Jacques Decalo,3908,2021-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,City of Boulder Council Candidates,council,Lauren Folkerts,15763,2021-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,City of Boulder Council Candidates,council,Mark Wallach,17683,2021-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,City of Boulder Council Candidates,council,Matt Benjamin,16501,2021-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,City of Boulder Council Candidates,council,Michael Christy,14558,2021-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,City of Boulder Council Candidates,council,Nicole Speer,16287,2021-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,City of Boulder Council Candidates,council,Steve Rosenblum,13309,2021-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,City of Boulder Council Candidates,council,Tara Winer,15205,2021-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,CITY OF BOULDER BALLOT ISSUE 2I,measure,No,4421,2021-coordinated-boulder-county.csv,2I,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,CITY OF BOULDER BALLOT ISSUE 2I,measure,Yes,27904,2021-coordinated-boulder-county.csv,2I,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,CITY OF BOULDER BALLOT ISSUE 2J,measure,No,6159,2021-coordinated-boulder-county.csv,2J,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,CITY OF BOULDER BALLOT ISSUE 2J,measure,Yes,25406,2021-coordinated-boulder-county.csv,2J,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,City of Boulder Ballot Question 2K,measure,No,7036,2021-coordinated-boulder-county.csv,2K,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,City of Boulder Ballot Question 2K,measure,Yes,21154,2021-coordinated-boulder-county.csv,2K,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,City of Boulder Ballot Question 2L,measure,No,3947,2021-coordinated-boulder-county.csv,2L,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,City of Boulder Ballot Question 2L,measure,Yes,26458,2021-coordinated-boulder-county.csv,2L,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,City of Boulder Ballot Question 2M,measure,No,6196,2021-coordinated-boulder-county.csv,2M,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,City of Boulder Ballot Question 2M,measure,Yes,24484,2021-coordinated-boulder-county.csv,2M,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,City of Boulder Ballot Question 300,measure,No,17296,2021-coordinated-boulder-county.csv,300,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,City of Boulder Ballot Question 300,measure,Yes,15756,2021-coordinated-boulder-county.csv,300,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,City of Boulder Ballot Question 301,measure,No,15523,2021-coordinated-boulder-county.csv,301,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,City of Boulder Ballot Question 301,measure,Yes,16163,2021-coordinated-boulder-county.csv,301,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,City of Boulder Ballot Question 302,measure,No,18224,2021-coordinated-boulder-county.csv,302,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2021,City of Boulder Ballot Question 302,measure,Yes,13871,2021-coordinated-boulder-county.csv,302,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2022,City of Boulder Ballot Issue 2A,measure,No,13400,2022-general-boulder-county.csv,2A,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2022,City of Boulder Ballot Issue 2A,measure,Yes,31947,2022-general-boulder-county.csv,2A,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2022,City of Boulder Ballot Issue 2B,measure,No,13910,2022-general-boulder-county.csv,2B,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2022,City of Boulder Ballot Issue 2B,measure,Yes,30151,2022-general-boulder-county.csv,2B,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2022,City of Boulder Ballot Question 2C,measure,No,12679,2022-general-boulder-county.csv,2C,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2022,City of Boulder Ballot Question 2C,measure,Yes,26821,2022-general-boulder-county.csv,2C,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2022,City of Boulder Ballot Question 2D,measure,No,7063,2022-general-boulder-county.csv,2D,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2022,City of Boulder Ballot Question 2D,measure,Yes,33079,2022-general-boulder-county.csv,2D,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2022,City of Boulder Ballot Question 2E,measure,No,15039,2022-general-boulder-county.csv,2E,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2022,City of Boulder Ballot Question 2E,measure,Yes,26138,2022-general-boulder-county.csv,2E,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2022,City of Boulder Ballot Question 2F,measure,No,22539,2022-general-boulder-county.csv,2F,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2022,City of Boulder Ballot Question 2F,measure,Yes,19292,2022-general-boulder-county.csv,2F,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2023,City of Boulder Council Candidates,council,Aaron Gabriel Neyer,3483,2023-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2023,City of Boulder Council Candidates,council,Jacques Decalo,3329,2023-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2023,City of Boulder Council Candidates,council,Jenny Robins,11249,2023-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2023,City of Boulder Council Candidates,council,Ryan Schuchard,14411,2023-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2023,City of Boulder Council Candidates,council,Silas Atkins,6829,2023-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2023,City of Boulder Council Candidates,council,Taishya Adams,14633,2023-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2023,City of Boulder Council Candidates,council,Tara Winer,21255,2023-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2023,City of Boulder Council Candidates,council,Terri Brncic,14365,2023-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2023,City of Boulder Council Candidates,council,Tina Marquis,14958,2023-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2023,City of Boulder Council Candidates,council,Waylon Lewis,8862,2023-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2023,City of Boulder Mayoral Candidates,mayor,Aaron Brockett,16823,2023-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2023,City of Boulder Mayoral Candidates,mayor,Bob Yates,15592,2023-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2023,City of Boulder Mayoral Candidates,mayor,Nicole Speer,0,2023-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2023,City of Boulder Mayoral Candidates,mayor,Paul Tweedlie,0,2023-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2023,City of Boulder Ballot Issue 2A,measure,No,8473,2023-coordinated-boulder-county.csv,2A,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2023,City of Boulder Ballot Issue 2A,measure,Yes,24810,2023-coordinated-boulder-county.csv,2A,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2023,City of Boulder Ballot Question 2B,measure,No,4153,2023-coordinated-boulder-county.csv,2B,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2023,City of Boulder Ballot Question 2B,measure,Yes,26137,2023-coordinated-boulder-county.csv,2B,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2023,City of Boulder Ballot Question 302,measure,No,12973,2023-coordinated-boulder-county.csv,302,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2023,City of Boulder Ballot Question 302,measure,Yes,20261,2023-coordinated-boulder-county.csv,302,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2024,City of Boulder Ballot Question 2C,measure,No,18752,2024-general-boulder-county.csv,2C,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2024,City of Boulder Ballot Question 2C,measure,Yes,27688,2024-general-boulder-county.csv,2C,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2024,City of Boulder Ballot Question 2D,measure,No,18683,2024-general-boulder-county.csv,2D,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2024,City of Boulder Ballot Question 2D,measure,Yes,25085,2024-general-boulder-county.csv,2D,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2024,City of Boulder Ballot Question 2E,measure,No,21556,2024-general-boulder-county.csv,2E,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2024,City of Boulder Ballot Question 2E,measure,Yes,21491,2024-general-boulder-county.csv,2E,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2025,City of Boulder Council Candidates,council,Aaron Stone,2707,2025-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2025,City of Boulder Council Candidates,council,Jennifer Robins,14781,2025-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2025,City of Boulder Council Candidates,council,Lauren Folkerts,14222,2025-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2025,City of Boulder Council Candidates,council,Mark Wallach,17476,2025-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2025,City of Boulder Council Candidates,council,Matt Benjamin,20276,2025-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2025,City of Boulder Council Candidates,council,Maxwell Lord,2853,2025-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2025,City of Boulder Council Candidates,council,Montserrat Palacios,2957,2025-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2025,City of Boulder Council Candidates,council,Nicole Speer,16165,2025-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2025,City of Boulder Council Candidates,council,Rachel Rose Isaacson,5085,2025-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2025,City of Boulder Council Candidates,council,Rob Kaplan,15867,2025-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2025,City of Boulder Council Candidates,council,Rob Smoke,1499,2025-coordinated-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2025,City of Boulder Ballot Issue 2A,measure,No,9159,2025-coordinated-boulder-county.csv,2A,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2025,City of Boulder Ballot Issue 2A,measure,Yes,24007,2025-coordinated-boulder-county.csv,2A,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2025,City of Boulder Ballot Issue 2B,measure,No,11435,2025-coordinated-boulder-county.csv,2B,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2025,City of Boulder Ballot Issue 2B,measure,Yes,21082,2025-coordinated-boulder-county.csv,2B,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Council Candidates,council,Benita Duran,10519,2026-general-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Council Candidates,council,Dave Martus,9626,2026-general-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Council Candidates,council,Jamillah Richmond,15377,2026-general-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Council Candidates,council,Jill Adler Grano,23079,2026-general-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Council Candidates,council,Lee Gilbert,3409,2026-general-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Council Candidates,council,Lynn Segal,2942,2026-general-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Council Candidates,council,Rachel Rose Isaacson,12870,2026-general-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Council Candidates,council,Ryan Jamieson,14007,2026-general-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Council Candidates,council,Ryan Schuchard,21903,2026-general-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Council Candidates,council,Sam Fuqua,17811,2026-general-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Council Candidates,council,Scott Rendleman,6658,2026-general-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Council Candidates,council,Tara Winer,18108,2026-general-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Council Candidates,council,Tina Marquis,23371,2026-general-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Mayoral Candidates,mayor,Aaron Brockett,27061,2026-general-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Mayoral Candidates,mayor,Aquiles La Grave,14340,2026-general-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Mayoral Candidates,mayor,Grateful Fred Instead,0,2026-general-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Mayoral Candidates,mayor,Jameson (Jamo) Goldstein,0,2026-general-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Mayoral Candidates,mayor,Lisa Ann Jacobs,0,2026-general-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Mayoral Candidates,mayor,Taishya Adams,0,2026-general-boulder-county.csv,,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Ballot Issue 2J,measure,No,18386,2026-general-boulder-county.csv,2J,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Ballot Issue 2J,measure,Yes,27126,2026-general-boulder-county.csv,2J,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Ballot Issue 2K,measure,No,24761,2026-general-boulder-county.csv,2K,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Ballot Issue 2K,measure,Yes,20420,2026-general-boulder-county.csv,2K,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Ballot Question 2L,measure,No,7226,2026-general-boulder-county.csv,2L,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Ballot Question 2L,measure,Yes,36366,2026-general-boulder-county.csv,2L,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Ballot Question 2M,measure,No,17844,2026-general-boulder-county.csv,2M,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b
+2026,City of Boulder Ballot Question 2M,measure,Yes,22362,2026-general-boulder-county.csv,2M,9d459ce5664c0f21c4531f47ea9b42fe2a120e4b

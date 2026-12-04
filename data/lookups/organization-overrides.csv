@@ -1,0 +1,11 @@
+first_name,last_name,is_organization,note
+Peter,Arts,false,a person; "arts" is an organization keyword
+,EFFA,true,Emergency Family Assistance Association (misspelled); one-word name
+,EFAA,true,Emergency Family Assistance Association; one-word name
+Zeal,Food for Enthusiasts,true,a restaurant
+The Bridge,House,true,"a nonprofit; ""house"" is not a keyword because it is a common surname"
+,Bridge House,true,a nonprofit
+,West Pearl,true,a business district group
+Every Creature,Counts,true,a nonprofit
+Bridge,House,true,a nonprofit
+,BridgeHouse,true,a nonprofit; one-word name

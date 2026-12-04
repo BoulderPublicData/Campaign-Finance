@@ -1,0 +1,16 @@
+StatementID,Committee,Type,CommitteeNumber,Candidate,FilingDate,AmendedDate,OfficialFiling,TransactionDate,LastName,FirstName,Contribution,ContributionType,Anonymous,FromCandidate,MatchAmount,YTDAmount,AmendsContributionID,ContributionID
+1015,Healthy Kids; Healthy Boulder,Issue Committee,2018-ISC-001,,09/17/2018,,3 days after committee certification,09/18/2018,Colorado,Healthier ,$23415.00,Monetary,False,False,$0.00,$23415.00,,12321
+1015,Healthy Kids; Healthy Boulder,Issue Committee,2018-ISC-001,,09/17/2018,,3 days after committee certification,09/18/2018,Colorado,Healthier ,$10000.00,Monetary,False,False,$0.00,$33415.00,,12322
+1017,Healthy Kids; Healthy Boulder,Issue Committee,2018-ISC-001,,10/09/2018,,28th day before election,10/08/2018,Daly,Kristen,$14.00,Monetary,False,False,$0.00,$14.00,,12323
+1018,Hold Polluters Accountable,Issue Committee,2018-ISC-002,,10/19/2018,,3 days after committee certification,10/05/2018,Foote,Mike,$119.28,Monetary,False,False,$0.00,$119.28,,12324
+1018,Hold Polluters Accountable,Issue Committee,2018-ISC-002,,10/19/2018,,3 days after committee certification,10/06/2018,Szabo,Stephen,$125.00,Monetary,False,False,$0.00,$125.00,,12326
+1019,Healthy Kids; Healthy Boulder,Issue Committee,2018-ISC-001,,10/23/2018,,14th day before election,10/15/2018,Daly,Kristen ,$90.00,Monetary,False,False,$0.00,$104.00,,12327
+1019,Healthy Kids; Healthy Boulder,Issue Committee,2018-ISC-001,,10/23/2018,,14th day before election,10/15/2018,Gilbert,Lynn,$90.00,Monetary,False,False,$0.00,$90.00,,12328
+1019,Healthy Kids; Healthy Boulder,Issue Committee,2018-ISC-001,,10/23/2018,,14th day before election,10/18/2018,Daly,Kristen,$14.00,Monetary,False,False,$0.00,$118.00,,12329
+1019,Healthy Kids; Healthy Boulder,Issue Committee,2018-ISC-001,,10/23/2018,,14th day before election,10/22/2018,Gilbert,Kevin ,$36.00,Monetary,False,False,$0.00,$36.00,,12330
+1019,Healthy Kids; Healthy Boulder,Issue Committee,2018-ISC-001,,10/23/2018,,14th day before election,10/10/2018,Colorado,Healthier ,$672.00,Monetary,False,False,$0.00,$33415.00,,12331
+1019,Healthy Kids; Healthy Boulder,Issue Committee,2018-ISC-001,,10/23/2018,,14th day before election,10/12/2018,Association ,American Heart,$700.00,Monetary,False,False,$0.00,$700.00,,12332
+1021,Healthy Kids; Healthy Boulder,Issue Committee,2018-ISC-001,,11/01/2018,,Thursday before election,10/25/2018,Association ,American Heart,$210.00,In-Kind,False,False,$0.00,$910.00,,12333
+1021,Healthy Kids; Healthy Boulder,Issue Committee,2018-ISC-001,,11/01/2018,,Thursday before election,10/26/2018,Daly,Kristen,$20.00,Monetary,False,False,$0.00,$138.00,,12334
+1021,Healthy Kids; Healthy Boulder,Issue Committee,2018-ISC-001,,11/01/2018,,Thursday before election,10/26/2018,Colorado,Healthier ,$138.00,In-Kind,False,False,$0.00,$33553.00,,12335
+1024,Hold Polluters Accountable,Issue Committee,2018-ISC-002,,12/06/2018,,30th day after election,12/06/2018,Szabo,Stephen,$-5.72,Monetary,False,False,$0.00,$119.28,,12337
