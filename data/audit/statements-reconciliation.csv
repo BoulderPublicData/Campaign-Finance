@@ -1197,6 +1197,7 @@ statement_id,election_year,committee_number,committee_name,report,filing_date,n_
 3948,2026,2026-OCC-012,Aaron Brockett for Mayor,14th day before election,2026-10-20,0,0.0,0.0,3,1861.8,2026-10-20 08:52:38,True,0.0,1861.8,0.0,0.0,0.0,0.0,12366.0,12366.0,12753.6,True,True,True
 3976,2026,2026-OCC-012,Aaron Brockett for Mayor,Thursday before election,2026-10-29,0,0.0,0.0,7,3943.0,2026-10-29 11:45:55,True,0.0,3943.0,0.0,0.0,0.0,0.0,12366.0,12366.0,16696.6,True,True,True
 3910,2026,2026-OCC-014,Lee4Boulder,28th day before election,2026-10-09,0,0.0,0.0,1,80.0,2026-10-09 09:54:03,True,0.0,80.0,0.0,0.0,0.0,0.0,0.0,0.0,80.0,True,True,True
+4007,2026,2026-OCC-014,Lee4Boulder,30th day after election,2026-12-03,1,80.0,0.0,0,0.0,2026-12-03 17:23:19,True,80.0,0.0,0.0,0.0,80.0,0.0,0.0,80.0,80.0,True,True,True
 2844,2026,2026-OCC-015,Tina for Boulder City Council,3 days after committee certification,2026-08-18,105,8949.13,8949.12,1,439.82,2026-08-18 17:27:27,True,8949.13,439.82,8949.12,2625.0,0.0,0.0,8949.12,8949.13,439.82,True,True,True
 3872,2026,2026-OCC-015,Tina for Boulder City Council,42nd day before election,2026-09-22,25,1916.51,1916.51,5,2484.18,2026-09-22 16:49:57,True,1916.51,2484.18,1916.51,625.0,0.0,0.0,10865.63,10865.64,2924.0,True,True,True
 3892,2026,2026-OCC-015,Tina for Boulder City Council,28th day before election,2026-10-05,8,678.92,678.92,6,5566.61,2026-10-05 20:33:14,True,678.92,5566.61,678.92,200.0,0.0,0.0,11544.55,11544.56,8490.61,True,True,True
@@ -1230,6 +1231,7 @@ statement_id,election_year,committee_number,committee_name,report,filing_date,n_
 3885,2026,2026-OCC-021,Rendleman for Boulder,28th day before election,2026-10-06,5,450.0,0.0,2,47.42,2026-10-06 09:37:23,True,450.0,47.42,0.0,0.0,0.0,0.0,0.0,3600.0,690.49,True,True,True
 3919,2026,2026-OCC-021,Rendleman for Boulder,21st day before election,2026-10-13,2,150.0,0.0,2,716.46,2026-10-13 08:55:13,True,150.0,716.46,0.0,0.0,0.0,0.0,0.0,3750.0,1406.95,True,True,True
 3953,2026,2026-OCC-021,Rendleman for Boulder,14th day before election,2026-10-20,4,400.0,0.0,1,13.2,2026-10-20 19:47:14,True,400.0,13.2,0.0,0.0,0.0,0.0,0.0,4150.0,1420.15,True,True,True
+4002,2026,2026-OCC-021,Rendleman for Boulder,30th day after election,2026-12-03,1,1445.7,0.0,4,4175.55,2026-12-03 16:10:05,True,1445.7,4175.55,0.0,0.0,1445.7,0.0,0.0,5595.7,5595.7,True,True,True
 2857,2026,2026-OCC-022,Aquiles La Grave for Mayor,3 days after committee certification,2026-10-14,67,7809.46,0.0,8,1944.46,2026-10-14 17:47:55,True,7809.46,1944.46,0.0,0.0,2044.46,0.0,0.0,27344.44,8941.91,True,True,True
 3880,2026,2026-OCC-022,Aquiles La Grave for Mayor,42nd day before election,2026-09-25,135,14584.58,0.0,27,3229.58,2026-09-25 17:04:30,True,14584.58,3229.58,0.0,0.0,1979.58,0.0,0.0,14584.58,3229.58,True,True,True
 3901,2026,2026-OCC-022,Aquiles La Grave for Mayor,28th day before election,2026-11-13,82,9379.56,0.0,17,6457.33,2026-11-13 14:29:51,True,9379.56,6457.33,0.0,0.0,2194.56,0.0,0.0,40637.31,18559.87,True,True,True

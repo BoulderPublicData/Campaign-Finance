@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07: late 2026 post-election reports
+
+- Two 30th-day-after-election reports dated 2026-12-03 appeared on the city's site after
+  the first fetch: Lee4Boulder (statement 4007: one $80 contribution) and Rendleman for
+  Boulder (statement 4002: $1,445.70 in one contribution, $4,175.55 in four
+  expenditures). No earlier rows changed. All 1,258 statements reconcile.
+
 ## 2026-12-04: first release
 
 - Every contributions and expenditures export for the 2015-2026 city elections, and the
