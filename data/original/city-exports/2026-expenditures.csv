@@ -649,6 +649,7 @@ StatementID,Committee,Type,CommitteeNumber,Candidate,FilingDate,AmendedDate,Offi
 3994,Jamieson for Boulder,Official Candidate Committee,2026-OCC-011,Ryan Jamieson,11/02/2026,Invalid Date,Thursday before election,10/30/2026,Vectra Bank,,$3.00,Banking fee,,9502
 3994,Jamieson for Boulder,Official Candidate Committee,2026-OCC-011,Ryan Jamieson,11/02/2026,Invalid Date,Thursday before election,11/01/2026,ActBlue,,$184.72,Processing fees (Aug-Oct 2026),,9503
 3995,Jill for Council,Official Candidate Committee,2026-OCC-008,Jill Grano,12/02/2026,Invalid Date,30th day after election,11/01/2026,Scale to Win,,$550.98,text,,9505
+3996,Open Boulder,Independent Expenditure Only,2026-IEO-025,,12/03/2026,Invalid Date,Independent Expenditure,11/02/2026,4degrees,,$2503.57,Social media,,9507
 3997,Friends of Ryan Schuchard,Official Candidate Committee,2026-OCC-007,Ryan Schuchard,11/30/2026,Invalid Date,30th day after election,10/30/2026,University of Colorado,,$166.00,Table Fee,,9508
 3997,Friends of Ryan Schuchard,Official Candidate Committee,2026-OCC-007,Ryan Schuchard,11/30/2026,Invalid Date,30th day after election,10/30/2026,University of Colorado,,$2.00,Table Fee,,9509
 3997,Friends of Ryan Schuchard,Official Candidate Committee,2026-OCC-007,Ryan Schuchard,11/30/2026,Invalid Date,30th day after election,10/30/2026,Facebook,,$231.00,Advertising,,9510
@@ -721,3 +722,16 @@ StatementID,Committee,Type,CommitteeNumber,Candidate,FilingDate,AmendedDate,Offi
 4006,Sam Fuqua For Boulder,Official Candidate Committee,2026-OCC-018,Samuel Fuqua,12/03/2026,Invalid Date,30th day after election,12/02/2026,Emergency Family Assistance Association (EFAA),,$682.46,Donation of remaining unexpended funds to a 501(c)(3) charity; check 1002,,9636
 4008,Vacancy to Vitality,Ballot Measure Committee,2026-BMC-001,,12/03/2026,Invalid Date,30th day after election,11/01/2026,PNC Bank,,$15.00,Bank Fee,,9649
 4008,Vacancy to Vitality,Ballot Measure Committee,2026-BMC-001,,12/03/2026,Invalid Date,30th day after election,11/12/2026,Peter Carney,,$5.00,Repay unspent contribution,,9650
+3966,Dan Caruso,Independent Expenditure Only,2026-IEO-030,,12/04/2026,Invalid Date,Independent Expenditure,11/30/2026,Weinberg,,$8200.00,Lead Organizer,,9697
+4012,Jamieson for Boulder,Official Candidate Committee,2026-OCC-011,Ryan Jamieson,12/07/2026,Invalid Date,30th day after election,11/02/2026,Google,,$500.00,Online Ads,,9701
+4012,Jamieson for Boulder,Official Candidate Committee,2026-OCC-011,Ryan Jamieson,12/07/2026,Invalid Date,30th day after election,11/02/2026,Google,,$349.47,Online Ads,,9702
+4012,Jamieson for Boulder,Official Candidate Committee,2026-OCC-011,Ryan Jamieson,12/07/2026,Invalid Date,30th day after election,11/03/2026,Google,,$364.39,Online Ads,,9703
+4012,Jamieson for Boulder,Official Candidate Committee,2026-OCC-011,Ryan Jamieson,12/07/2026,Invalid Date,30th day after election,11/03/2026,Google,,$42.41,Online Ads,,9704
+4012,Jamieson for Boulder,Official Candidate Committee,2026-OCC-011,Ryan Jamieson,12/07/2026,Invalid Date,30th day after election,11/04/2026,Switchboard Public Benefit Corp,,$2255.13,Text messaging,,9705
+4012,Jamieson for Boulder,Official Candidate Committee,2026-OCC-011,Ryan Jamieson,12/07/2026,Invalid Date,30th day after election,11/30/2026,Vectra Bank,,$3.00,Banking fee,,9706
+4012,Jamieson for Boulder,Official Candidate Committee,2026-OCC-011,Ryan Jamieson,12/07/2026,Invalid Date,30th day after election,12/03/2026,Switchboard Public Benefit Corp,,$787.72,Text messaging,,9707
+4012,Jamieson for Boulder,Official Candidate Committee,2026-OCC-011,Ryan Jamieson,12/07/2026,Invalid Date,30th day after election,11/03/2026,Meta Platforms; Inc.,,$1012.14,Online Ads,,9708
+4012,Jamieson for Boulder,Official Candidate Committee,2026-OCC-011,Ryan Jamieson,12/07/2026,Invalid Date,30th day after election,11/02/2026,Google,,$500.00,Online Ads,,9709
+4012,Jamieson for Boulder,Official Candidate Committee,2026-OCC-011,Ryan Jamieson,12/07/2026,Invalid Date,30th day after election,11/02/2026,Google,,$167.01,Online Ads,,9710
+4011,Boulder Firefighters for a Stronger Boulder,Ballot Measure Committee,2026-BMC-002,,12/07/2026,Invalid Date,30th day after election,10/30/2026,Perera & Fedele,,$196.00,Consulting and Professional Services,,9711
+4011,Boulder Firefighters for a Stronger Boulder,Ballot Measure Committee,2026-BMC-002,,12/07/2026,Invalid Date,30th day after election,12/07/2026,For The Win Communications; Ltd.,,$5058.55,Consulting and Professional Services,,9712
