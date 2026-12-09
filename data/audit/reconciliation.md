@@ -6,9 +6,9 @@ the statement level. See AGENTS.md §2.5.
 
 | Check | Passed | Of | Note |
 |---|---:|---:|---|
-| Statement reports downloaded | 1,262 | 1,262 | every statement in the exports has its report page |
-| Statements whose rows match the report | 1,262 | 1,262 | 0 row differences (statement-row-differences.csv) |
-| Statements whose totals match the report summary | 1,224 | 1,224 | 38 reports have no summary (independent expenditures) |
+| Statement reports downloaded | 1,263 | 1,263 | every statement in the exports has its report page |
+| Statements whose rows match the report | 1,263 | 1,263 | 0 row differences (statement-row-differences.csv) |
+| Statements whose totals match the report summary | 1,225 | 1,225 | 38 reports have no summary (independent expenditures) |
 | Statements whose matching total matches 'To Be Matched' | 708 | 708 |  |
 | Amendment arithmetic (as filed − current = dropped rows) | 2 | 2 |  |
 
@@ -27,7 +27,7 @@ the statement level. See AGENTS.md §2.5.
 | 2023 | 162 | 162 | 152 | 152 | $211,013.33 | $345,553.68 |
 | 2024 | 8 | 8 | 8 | 8 | $51,152.92 | $47,570.86 |
 | 2025 | 104 | 104 | 95 | 95 | $135,405.00 | $227,167.13 |
-| 2026 | 146 | 146 | 134 | 134 | $245,516.57 | $349,969.78 |
+| 2026 | 147 | 147 | 135 | 135 | $245,516.57 | $351,096.02 |
 
 As-filed totals include amended and amending rows, as the city's summaries do;
 the current tables (`contributions.csv`, `expenditures.csv`) drop them

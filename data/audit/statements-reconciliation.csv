@@ -1257,6 +1257,7 @@ statement_id,election_year,committee_number,committee_name,report,filing_date,n_
 2849,2026,2026-UCC-017,Boulder Progressives UCC,3 days after committee certification,2026-08-24,17,1285.0,0.0,1,64.83,2026-08-24 13:25:58,True,1285.0,64.83,,,,0.0,,1285.0,64.83,True,True,
 3881,2026,2026-UCC-017,Boulder Progressives UCC,42nd day before election,2026-09-24,23,1650.0,0.0,1,85.38,2026-09-24 08:25:04,True,1650.0,85.38,,,,0.0,,2935.0,150.21,True,True,
 3906,2026,2026-UCC-017,Boulder Progressives UCC,28th day before election,2026-10-07,5,450.0,0.0,2,2108.55,2026-10-07 10:25:25,True,450.0,2108.55,,,,0.0,,3385.0,2258.76,True,True,
+4013,2026,2026-UCC-017,Boulder Progressives UCC,30th day after election,2026-12-08,0,0.0,0.0,2,1126.24,2026-12-08 11:55:13,True,0.0,1126.24,,,,0.0,,3385.0,3385.0,True,True,
 3873,2026,2026-UCC-026,Open Boulder 2026 UCC,3 days after committee certification,2026-09-22,2,200.0,0.0,0,0.0,2026-09-22 15:26:37,True,200.0,0.0,,,,0.0,,200.0,0.0,True,True,
 3899,2026,2026-UCC-026,Open Boulder 2026 UCC,28th day before election,2026-10-06,19,1850.0,0.0,0,0.0,2026-10-06 16:36:43,True,1850.0,0.0,,,,0.0,,2050.0,0.0,True,True,
 3938,2026,2026-UCC-026,Open Boulder 2026 UCC,14th day before election,2026-10-20,0,0.0,0.0,3,1370.83,2026-10-20 16:31:00,True,0.0,1370.83,,,,0.0,,2050.0,1370.83,True,True,

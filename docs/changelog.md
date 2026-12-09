@@ -2,11 +2,12 @@
 
 ## 2026-12-08: more late 2026 reports
 
-- Four statements appeared on the city's site, all expenditures only (14 rows,
-  $21,939.55): 30th-day-after-election reports from Boulder Firefighters for a Stronger
-  Boulder (statement 4011, $5,254.55) and Jamieson for Boulder (4012, $5,981.27), and
-  independent expenditure reports from Open Boulder (3996, $2,503.57) and Dan Caruso
-  (3966, $8,200.00). No earlier rows changed. All 1,262 statements reconcile.
+- Five statements appeared on the city's site, all expenditures only (16 rows,
+  $23,065.63): 30th-day-after-election reports from Boulder Firefighters for a Stronger
+  Boulder (statement 4011, $5,254.55), Jamieson for Boulder (4012, $5,981.27) and
+  Boulder Progressives UCC (4013, $1,126.24), and independent expenditure reports from
+  Open Boulder (3996, $2,503.57) and Dan Caruso (3966, $8,200.00). No earlier rows
+  changed. All 1,263 statements reconcile.
 
 ## 2026-12-07: late 2026 post-election reports
 
