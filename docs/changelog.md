@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-09: Aquiles La Grave post-election report
+
+- Aquiles La Grave for Mayor's 30th-day-after-election report (statement 4010, dated
+  2026-12-03) appeared on the city's site: 7 contributions, $3,650.13 (including a
+  $3,050.13 loan), and 22 expenditures, $23,132.42. No earlier rows changed. All 1,264
+  statements reconcile.
+
 ## 2026-12-08: more late 2026 reports
 
 - Five statements appeared on the city's site, all expenditures only (16 rows,
