@@ -1123,6 +1123,7 @@ statement_id,election_year,committee_number,committee_name,report,filing_date,da
 2831,2026,2026-BMC-002,Boulder Firefighters for a Stronger Boulder,3 days after committee certification,2026-04-30,2026-04-30 13:20:06,2,0,242.0,0.0,242.0,0.0,,,,242.0,,242.0,0.0,True,True,True
 2832,2026,2026-BMC-002,Boulder Firefighters for a Stronger Boulder,42nd day before election,2026-09-22,2026-09-22 21:21:28,6,5,29358.81,23670.26,29358.81,23670.26,,,,926.0,,29600.81,23670.26,True,True,True
 3945,2026,2026-BMC-002,Boulder Firefighters for a Stronger Boulder,14th day before election,2026-10-20,2026-10-20 11:31:27,1,0,250.0,0.0,250.0,0.0,,,,926.0,,29850.81,23670.26,True,True,True
+4011,2026,2026-BMC-002,Boulder Firefighters for a Stronger Boulder,30th day after election,2026-12-07,2026-12-07 16:30:17,0,2,0.0,5254.55,0.0,5254.55,,,,926.0,,29850.81,28924.81,True,True,True
 3870,2026,2026-BMC-027,No on 2K - Demand Fiscal Responsibility,42nd day before election,2026-09-22,2026-09-22 19:54:28,8,1,3436.18,201.65,3436.18,201.65,,,,0.0,,3436.18,201.65,True,True,True
 3891,2026,2026-BMC-027,No on 2K - Demand Fiscal Responsibility,28th day before election,2026-10-06,2026-10-06 11:53:15,13,2,4373.0,2322.34,4373.0,2322.34,,,,0.0,,7809.18,2523.99,True,True,True
 3922,2026,2026-BMC-027,No on 2K - Demand Fiscal Responsibility,21st day before election,2026-10-13,2026-10-13 11:35:17,10,5,5725.0,10403.47,5725.0,10403.47,,,,0.0,,13534.18,12927.46,True,True,True
@@ -1133,12 +1134,14 @@ statement_id,election_year,committee_number,committee_name,report,filing_date,da
 3886,2026,2026-IEO-025,Open Boulder,Independent Expenditure,2026-10-06,2026-10-06 07:14:18,0,3,0.0,1951.18,,,,,,,,,,False,True,
 3916,2026,2026-IEO-025,Open Boulder,Independent Expenditure,2026-10-12,2026-10-12 15:24:09,0,1,0.0,867.62,,,,,,,,,,False,True,
 3937,2026,2026-IEO-025,Open Boulder,Independent Expenditure,2026-10-20,2026-10-20 08:48:48,0,6,0.0,9969.92,,,,,,,,,,False,True,
+3996,2026,2026-IEO-025,Open Boulder,Independent Expenditure,2026-12-03,2026-12-03 13:32:49,0,1,0.0,2503.57,,,,,,,,,,False,True,
 3907,2026,2026-IEO-028,Boulder Progressives 501c4,Independent Expenditure,2026-10-07,2026-10-07 21:47:04,0,1,0.0,2085.0,,,,,,,,,,False,True,
 3941,2026,2026-IEO-029,Colorado Jewish Action Alliance,Independent Expenditure,2026-10-19,2026-10-19 10:43:39,0,1,0.0,271.38,,,,,,,,,,False,True,
 3963,2026,2026-IEO-029,Colorado Jewish Action Alliance,Independent Expenditure,2026-10-23,2026-10-23 18:26:15,0,1,0.0,272.7,,,,,,,,,,False,True,
 3992,2026,2026-IEO-029,Colorado Jewish Action Alliance,Independent Expenditure,2026-11-02,2026-11-02 11:09:50,0,1,0.0,263.88,,,,,,,,,,False,True,
 3940,2026,2026-IEO-030,Dan Caruso,Independent Expenditure,2026-10-20,2026-10-20 16:23:38,0,7,0.0,7227.99,,,,,,,,,,False,True,
 3965,2026,2026-IEO-030,Dan Caruso,Independent Expenditure,2026-10-28,2026-10-28 15:51:59,0,11,0.0,9085.04,,,,,,,,,,False,True,
+3966,2026,2026-IEO-030,Dan Caruso,Independent Expenditure,2026-12-04,2026-12-04 11:16:29,0,1,0.0,8200.0,,,,,,,,,,False,True,
 2833,2026,2026-OCC-004,Rachel Rose for Boulder,3 days after committee certification,2026-08-10,2026-08-10 14:55:11,131,6,5397.17,392.68,5397.17,392.68,5201.0,2986.0,221.17,0.0,5201.0,5397.17,392.68,True,True,True
 3867,2026,2026-OCC-004,Rachel Rose for Boulder,42nd day before election,2026-09-22,2026-09-22 22:23:28,35,12,2033.48,6159.95,2033.48,6159.95,1940.0,0.0,93.48,0.0,7141.0,7430.65,6552.63,True,True,True
 3895,2026,2026-OCC-004,Rachel Rose for Boulder,28th day before election,2026-10-13,2026-10-13 17:19:59,5,4,223.7,638.11,223.7,638.11,205.0,0.0,18.7,0.0,7346.0,7654.35,13353.16,True,True,True
@@ -1189,6 +1192,7 @@ statement_id,election_year,committee_number,committee_name,report,filing_date,da
 3914,2026,2026-OCC-011,Jamieson for Boulder,21st day before election,2026-10-12,2026-10-12 13:21:25,8,3,675.0,851.89,675.0,851.89,675.0,200.0,0.0,0.0,11725.0,11800.0,4193.33,True,True,True
 3961,2026,2026-OCC-011,Jamieson for Boulder,14th day before election,2026-10-21,2026-10-21 08:34:48,7,5,560.0,10282.68,560.0,10282.68,560.0,160.0,0.0,0.0,12285.0,12360.0,14476.01,True,True,True
 3994,2026,2026-OCC-011,Jamieson for Boulder,Thursday before election,2026-11-02,2026-11-02 16:58:23,0,10,0.0,4187.72,0.0,4187.72,0.0,0.0,0.0,0.0,12285.0,12360.0,18663.73,True,True,True
+4012,2026,2026-OCC-011,Jamieson for Boulder,30th day after election,2026-12-07,2026-12-07 16:17:18,0,10,0.0,5981.27,0.0,5981.27,0.0,0.0,0.0,0.0,12285.0,12360.0,24645.0,True,True,True
 2839,2026,2026-OCC-012,Aaron Brockett for Mayor,3 days after committee certification,2026-08-13,2026-08-13 16:19:53,103,9,8975.0,2138.01,8975.0,2138.01,8975.0,2473.0,0.0,0.0,8975.0,8975.0,2138.01,True,True,True
 2843,2026,2026-OCC-012,Aaron Brockett for Mayor,Additional Matching Funds,2026-09-09,2026-09-09 13:42:10,43,9,3391.0,2512.51,3391.0,2512.51,3391.0,0.0,100.0,0.0,12366.0,12366.0,4650.52,True,True,True
 3878,2026,2026-OCC-012,Aaron Brockett for Mayor,42nd day before election,2026-09-22,2026-09-22 21:52:38,0,6,0.0,220.15,0.0,220.15,0.0,0.0,0.0,0.0,12366.0,12366.0,4870.67,True,True,True
@@ -1253,6 +1257,7 @@ statement_id,election_year,committee_number,committee_name,report,filing_date,da
 2849,2026,2026-UCC-017,Boulder Progressives UCC,3 days after committee certification,2026-08-24,2026-08-24 13:25:58,17,1,1285.0,64.83,1285.0,64.83,,,,0.0,,1285.0,64.83,True,True,True
 3881,2026,2026-UCC-017,Boulder Progressives UCC,42nd day before election,2026-09-24,2026-09-24 08:25:04,23,1,1650.0,85.38,1650.0,85.38,,,,0.0,,2935.0,150.21,True,True,True
 3906,2026,2026-UCC-017,Boulder Progressives UCC,28th day before election,2026-10-07,2026-10-07 10:25:25,5,2,450.0,2108.55,450.0,2108.55,,,,0.0,,3385.0,2258.76,True,True,True
+4013,2026,2026-UCC-017,Boulder Progressives UCC,30th day after election,2026-12-08,2026-12-08 11:55:13,0,2,0.0,1126.24,0.0,1126.24,,,,0.0,,3385.0,3385.0,True,True,True
 3873,2026,2026-UCC-026,Open Boulder 2026 UCC,3 days after committee certification,2026-09-22,2026-09-22 15:26:37,2,0,200.0,0.0,200.0,0.0,,,,0.0,,200.0,0.0,True,True,True
 3899,2026,2026-UCC-026,Open Boulder 2026 UCC,28th day before election,2026-10-06,2026-10-06 16:36:43,19,0,1850.0,0.0,1850.0,0.0,,,,0.0,,2050.0,0.0,True,True,True
 3938,2026,2026-UCC-026,Open Boulder 2026 UCC,14th day before election,2026-10-20,2026-10-20 16:31:00,0,3,0.0,1370.83,0.0,1370.83,,,,0.0,,2050.0,1370.83,True,True,True

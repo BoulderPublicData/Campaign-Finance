@@ -43,12 +43,12 @@ This repo:
 | File | One row per | Rows |
 |---|---|---:|
 | `contributions.csv` | contribution, amendments resolved (use for totals) | 18,911 |
-| `expenditures.csv` | expenditure, amendments resolved (use for totals) | 6,660 |
+| `expenditures.csv` | expenditure, amendments resolved (use for totals) | 6,676 |
 | `contributions-as-filed.csv` | contribution row as the city publishes it | 18,913 |
-| `expenditures-as-filed.csv` | expenditure row as the city publishes it | 6,668 |
+| `expenditures-as-filed.csv` | expenditure row as the city publishes it | 6,684 |
 | `committees.csv` | committee, with totals by contribution type | 219 |
 | `committee-crosswalk.csv` | committee × candidate or measure it campaigned on, with results | 285 |
-| `statements.csv` | filed statement, with the city's summary and reconciliation flags | 1,258 |
+| `statements.csv` | filed statement, with the city's summary and reconciliation flags | 1,263 |
 | `provenance.csv` | source export: URL, request, retrieval time, SHA-256, repairs | 24 |
 
 Every column is described in the [data dictionary](docs/data-dictionary.md). Recipes for
@@ -70,10 +70,10 @@ Committees by year (all types) and money reported (current tables, amendments re
 | 2023 | coordinated | 27 | $211,013 | $345,554 |
 | 2024 | general | 2 | $51,153 | $47,571 |
 | 2025 | coordinated | 21 | $135,405 | $227,167 |
-| 2026 | general | 28 | $245,517 | $328,030 |
+| 2026 | general | 28 | $245,517 | $351,096 |
 
 The 2016 total is mostly the sugar-sweetened beverage tax (Issue 2H): about $1.04 million
-raised for it and $1.15 million against. Data were last refreshed on 2026-12-07, after the 2026
+raised for it and $1.15 million against. Data were last refreshed on 2026-12-08, after the 2026
 post-election reports were due.
 
 ### What to know before using it
@@ -120,9 +120,9 @@ uv run python -m scripts.fetch --verify
 
 ## Checks
 
-- [`data/audit/reconciliation.md`](data/audit/reconciliation.md): every one of the 1,258
+- [`data/audit/reconciliation.md`](data/audit/reconciliation.md): every one of the 1,263
   statements matches its report page: the same rows (ID and amount), the same "This
-  Statement" totals (1,222 with a summary), and the same "To Be Matched".
+  Statement" totals (1,225 with a summary), and the same "To Be Matched".
 - [`data/audit/summary.md`](data/audit/summary.md): counts, totals, committee types,
   null shares and name statistics by year.
 - [`data/audit/amendments.csv`](data/audit/amendments.csv): the 9 amendments and how each
