@@ -1242,6 +1242,7 @@ statement_id,election_year,committee_number,committee_name,report,filing_date,da
 3931,2026,2026-OCC-022,Aquiles La Grave for Mayor,21st day before election,2026-10-13,2026-10-13 22:41:41,20,6,4950.4,3767.87,4950.4,3767.87,0.0,0.0,3250.4,0.0,0.0,19534.98,6997.45,True,True,True
 3944,2026,2026-OCC-022,Aquiles La Grave for Mayor,14th day before election,2026-10-20,2026-10-20 21:57:16,32,17,3913.31,3160.63,3913.31,3160.63,0.0,0.0,1118.31,0.0,0.0,31257.75,12102.54,True,True,True
 3985,2026,2026-OCC-022,Aquiles La Grave for Mayor,Thursday before election,2026-11-13,2026-11-13 14:40:04,41,13,3807.5,6308.8,3807.5,6308.8,0.0,0.0,137.5,0.0,0.0,44444.81,24868.67,True,True,True
+4010,2026,2026-OCC-022,Aquiles La Grave for Mayor,30th day after election,2026-12-03,2026-12-03 22:47:22,7,22,3650.13,23132.42,3650.13,23132.42,0.0,0.0,0.0,0.0,0.0,48094.94,48001.09,True,True,True
 3869,2026,2026-OCC-023,"Committee For the Election of Jameson 'Jamo' Goldstein, C.F.E.J.G",42nd day before election,2026-09-21,2026-09-21 12:01:15,4,3,400.0,95.87,400.0,95.87,0.0,0.0,0.0,0.0,0.0,400.0,95.87,True,True,True
 3904,2026,2026-OCC-023,"Committee For the Election of Jameson 'Jamo' Goldstein, C.F.E.J.G",28th day before election,2026-10-06,2026-10-06 22:33:31,2,3,200.0,56.23,200.0,56.23,0.0,0.0,0.0,0.0,0.0,600.0,152.1,True,True,True
 3955,2026,2026-OCC-023,"Committee For the Election of Jameson 'Jamo' Goldstein, C.F.E.J.G",21st day before election,2026-10-20,2026-10-20 21:08:01,0,4,0.0,263.8,0.0,263.8,0.0,0.0,0.0,0.0,0.0,600.0,415.9,True,True,True
