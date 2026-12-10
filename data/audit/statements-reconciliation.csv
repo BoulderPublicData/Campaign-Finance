@@ -1148,6 +1148,7 @@ statement_id,election_year,committee_number,committee_name,report,filing_date,n_
 3923,2026,2026-OCC-004,Rachel Rose for Boulder,21st day before election,2026-10-13,0,0.0,0.0,2,6162.42,2026-10-13 16:18:10,True,0.0,6162.42,0.0,0.0,0.0,0.0,7141.0,7430.65,12715.05,True,True,True
 3954,2026,2026-OCC-004,Rachel Rose for Boulder,14th day before election,2026-10-20,1,37.39,0.0,2,337.39,2026-10-20 19:55:36,True,37.39,337.39,0.0,0.0,37.39,0.0,7346.0,7691.74,13690.55,True,True,True
 3983,2026,2026-OCC-004,Rachel Rose for Boulder,Thursday before election,2026-10-29,1,18.7,0.0,2,21.7,2026-10-29 16:26:56,True,18.7,21.7,0.0,0.0,18.7,0.0,7346.0,7710.44,13712.25,True,True,True
+4005,2026,2026-OCC-004,Rachel Rose for Boulder,30th day after election,2026-12-03,0,0.0,0.0,5,1344.19,2026-12-03 16:42:29,True,0.0,1344.19,0.0,0.0,0.0,0.0,7346.0,7710.44,15056.44,True,True,True
 2834,2026,2026-OCC-005,Tara Winer for Council,3 days after committee certification,2026-08-09,112,9705.0,9705.0,4,1228.03,2026-08-09 15:19:44,True,9705.0,1228.03,9705.0,2800.0,0.0,0.0,9705.0,9705.0,1228.03,True,True,True
 2842,2026,2026-OCC-005,Tara Winer for Council,Additional Matching Funds,2026-08-18,34,2850.0,2661.0,0,0.0,2026-08-18 09:19:52,True,2850.0,0.0,2661.0,850.0,0.0,0.0,12366.0,12555.0,1228.03,True,True,True
 3884,2026,2026-OCC-005,Tara Winer for Council,42nd day before election,2026-09-28,0,0.0,0.0,6,3824.06,2026-09-28 15:17:31,True,0.0,3824.06,0.0,0.0,0.0,0.0,12366.0,12555.0,5052.09,True,True,True
@@ -1155,12 +1156,14 @@ statement_id,election_year,committee_number,committee_name,report,filing_date,n_
 3915,2026,2026-OCC-005,Tara Winer for Council,21st day before election,2026-10-12,0,0.0,0.0,1,7528.64,2026-10-12 13:35:47,True,0.0,7528.64,0.0,0.0,0.0,0.0,12366.0,12555.0,12738.05,True,True,True
 3939,2026,2026-OCC-005,Tara Winer for Council,14th day before election,2026-10-25,0,0.0,0.0,4,3714.2,2026-10-25 12:14:39,True,0.0,3714.2,0.0,0.0,0.0,0.0,12366.0,12555.0,16452.25,True,True,True
 3988,2026,2026-OCC-005,Tara Winer for Council,Thursday before election,2026-10-30,0,0.0,0.0,4,3012.83,2026-10-30 09:59:47,True,0.0,3012.83,0.0,0.0,0.0,0.0,12366.0,12555.0,19465.08,True,True,True
+4003,2026,2026-OCC-005,Tara Winer for Council,30th day after election,2026-12-03,1,-189.0,0.0,10,5266.92,2026-12-03 10:35:16,True,-189.0,5266.92,0.0,0.0,0.0,0.0,12366.0,12366.0,24732.0,True,True,True
 2837,2026,2026-OCC-006,Together with Taishya Adams,3 days after committee certification,2026-08-10,0,0.0,0.0,2,34.99,2026-08-10 20:09:05,True,0.0,34.99,0.0,0.0,0.0,0.0,0.0,0.0,34.99,True,True,True
 3864,2026,2026-OCC-006,Together with Taishya Adams,42nd day before election,2026-09-25,122,6781.62,6781.42,7,210.73,2026-09-25 18:12:06,True,6781.62,210.73,6781.42,2850.86,10.86,0.0,6781.42,6781.62,245.72,True,True,True
 3902,2026,2026-OCC-006,Together with Taishya Adams,28th day before election,2026-10-06,27,1510.0,1510.0,8,4957.06,2026-10-06 21:58:44,True,1510.0,4957.06,1510.0,610.0,0.0,0.0,8291.42,8291.62,5202.78,True,True,True
 3913,2026,2026-OCC-006,Together with Taishya Adams,21st day before election,2026-10-13,13,805.0,805.0,4,346.82,2026-10-13 21:59:50,True,805.0,346.82,805.0,300.0,0.0,0.0,9096.42,9096.62,5549.6,True,True,True
 3956,2026,2026-OCC-006,Together with Taishya Adams,14th day before election,2026-10-20,35,1756.68,1756.68,0,0.0,2026-10-20 22:51:13,True,1756.68,0.0,1756.68,780.0,0.0,0.0,10853.1,10853.3,5549.6,True,True,True
 3970,2026,2026-OCC-006,Together with Taishya Adams,Thursday before election,2026-10-29,6,250.0,0.0,3,5580.38,2026-10-29 22:09:57,True,250.0,5580.38,0.0,0.0,0.0,0.0,10853.1,11103.3,11129.98,True,True,True
+4000,2026,2026-OCC-006,Together with Taishya Adams,30th day after election,2026-12-04,0,0.0,0.0,34,10826.42,2026-12-04 16:14:00,True,0.0,10826.42,0.0,0.0,0.0,0.0,10853.1,11103.3,21956.4,True,True,True
 2835,2026,2026-OCC-007,Friends of Ryan Schuchard,3 days after committee certification,2026-08-09,85,6293.16,6176.0,14,482.85,2026-08-09 17:49:59,True,6293.16,482.85,6176.0,1970.0,217.16,0.0,6176.0,6293.16,482.85,True,True,True
 2853,2026,2026-OCC-007,Friends of Ryan Schuchard,Additional Matching Funds,2026-08-26,33,2125.0,2125.0,9,4666.12,2026-08-26 21:10:58,True,2125.0,4666.12,2125.0,700.0,0.0,0.0,8301.0,8418.16,5148.97,True,True,True
 3866,2026,2026-OCC-007,Friends of Ryan Schuchard,42nd day before election,2026-09-22,56,3302.84,3420.0,13,589.4,2026-09-22 22:45:03,True,3302.84,589.4,3420.0,1160.0,-117.16,0.0,11721.0,11721.0,5738.37,True,True,True
@@ -1200,6 +1203,7 @@ statement_id,election_year,committee_number,committee_name,report,filing_date,n_
 3921,2026,2026-OCC-012,Aaron Brockett for Mayor,21st day before election,2026-10-13,0,0.0,0.0,3,2864.05,2026-10-13 10:40:08,True,0.0,2864.05,0.0,0.0,0.0,0.0,12366.0,12366.0,10891.8,True,True,True
 3948,2026,2026-OCC-012,Aaron Brockett for Mayor,14th day before election,2026-10-20,0,0.0,0.0,3,1861.8,2026-10-20 08:52:38,True,0.0,1861.8,0.0,0.0,0.0,0.0,12366.0,12366.0,12753.6,True,True,True
 3976,2026,2026-OCC-012,Aaron Brockett for Mayor,Thursday before election,2026-10-29,0,0.0,0.0,7,3943.0,2026-10-29 11:45:55,True,0.0,3943.0,0.0,0.0,0.0,0.0,12366.0,12366.0,16696.6,True,True,True
+4001,2026,2026-OCC-012,Aaron Brockett for Mayor,30th day after election,2026-12-01,0,0.0,0.0,14,8035.4,2026-12-01 20:43:58,True,0.0,8035.4,0.0,0.0,0.0,0.0,12366.0,12366.0,24732.0,True,True,True
 3910,2026,2026-OCC-014,Lee4Boulder,28th day before election,2026-10-09,0,0.0,0.0,1,80.0,2026-10-09 09:54:03,True,0.0,80.0,0.0,0.0,0.0,0.0,0.0,0.0,80.0,True,True,True
 4007,2026,2026-OCC-014,Lee4Boulder,30th day after election,2026-12-03,1,80.0,0.0,0,0.0,2026-12-03 17:23:19,True,80.0,0.0,0.0,0.0,80.0,0.0,0.0,80.0,80.0,True,True,True
 2844,2026,2026-OCC-015,Tina for Boulder City Council,3 days after committee certification,2026-08-18,105,8949.13,8949.12,1,439.82,2026-08-18 17:27:27,True,8949.13,439.82,8949.12,2625.0,0.0,0.0,8949.12,8949.13,439.82,True,True,True

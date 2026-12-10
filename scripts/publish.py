@@ -197,21 +197,35 @@ def build_metadata() -> None:
                     },
                     "measure_money": {
                         "title": "Money for and against each ballot measure",
+                        "description": (
+                            "A committee that campaigned on several targets has its totals "
+                            "split evenly across them, so no dollar is counted twice."
+                        ),
                         "sql": (
+                            "WITH n AS (SELECT committee_number, COUNT(*) AS targets "
+                            "FROM committee_crosswalk GROUP BY 1) "
                             "SELECT x.election_year, x.measure, x.side, x.passed, "
                             "COUNT(DISTINCT x.committee_number) AS committees, "
-                            "SUM(k.contributions_total) AS raised, SUM(k.expenditures_total) AS spent "
+                            "ROUND(SUM(k.contributions_total / n.targets), 2) AS raised, "
+                            "ROUND(SUM(k.expenditures_total / n.targets), 2) AS spent "
                             "FROM committee_crosswalk x JOIN committees k USING (committee_number) "
-                            "WHERE x.target_kind = 'measure' AND x.measure IS NOT NULL GROUP BY 1, 2, 3, 4 ORDER BY 1, 2, 3"
+                            "JOIN n USING (committee_number) "
+                            "WHERE x.target_kind = 'measure' AND x.measure IS NOT NULL "
+                            "GROUP BY 1, 2, 3, 4 ORDER BY 1, 2, 3"
                         ),
                     },
                     "candidate_money_and_votes": {
                         "title": "Candidates: money raised, votes, and outcome",
+                        "description": (
+                            "Each candidate's own committee only; slate and independent "
+                            "spending is in committee_results."
+                        ),
                         "sql": (
                             "SELECT election_year, office, candidate_name_ballot, votes, elected, "
                             "contributions_total, expenditures_total, "
                             "ROUND(expenditures_total / NULLIF(votes, 0), 2) AS spent_per_vote "
                             "FROM committee_results WHERE target_kind = 'candidate' "
+                            "AND committee_type_label = 'Official Candidate Committee' "
                             "ORDER BY election_year DESC, office, votes DESC"
                         ),
                     },
