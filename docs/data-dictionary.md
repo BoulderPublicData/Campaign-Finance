@@ -159,6 +159,22 @@ at a pinned commit. Hand-maintained in `data/lookups/committee-crosswalk.csv`; e
 committee appears at least once. A committee that took positions on three measures has
 three rows.
 
+Slate (UCC) and independent-expenditure (IEO) committees get one `candidate` (or
+`measure`) row per target that a cited source confirms, with a note saying it is a slate
+endorsement or an independent expenditure. Where no source confirms the targets, the
+committee keeps a single `slate`, `independent_expenditure` or `none` row with status
+`unknown`. `scripts/crosswalk.py` rejects a lookup that breaks these rules: a duplicate
+target, an on-ballot candidate row without office or ballot name, a candidate row whose
+side is not support or oppose, an on-ballot measure row without a measure, a target-less
+row whose status is not `unknown`, a medium or low row without a note, or an
+`evidence_url` that is not a URL.
+
+**Summing money by target double-counts.** A committee's totals belong to the committee,
+not to any one of its targets. Adding `committees.csv` totals over crosswalk rows counts a
+multi-target committee once per target (for example a slate that backed four candidates).
+Divide by the committee's number of rows, or keep to committees with one row, when you
+need money per candidate or measure.
+
 | Column | Type | Description |
 |---|---|---|
 | `election_year` | integer | As in §2 |
@@ -179,7 +195,7 @@ three rows.
 | `yes_votes` | integer | Yes votes on the measure |
 | `no_votes` | integer | No votes on the measure |
 | `passed` | boolean | More yes than no votes |
-| `side_won` | boolean | The committee's side won: its candidate was elected, or its measure passed (support) or failed (oppose) |
+| `side_won` | boolean | The committee's side won: a supported candidate was elected or an opposed one was not; a supported measure passed or an opposed one failed |
 | `confidence` | text | high (the committee's name says it, or a cited source states it), medium (strong circumstantial evidence), low |
 | `evidence_url` | text | A source for the row; blank when the committee's name alone is the evidence |
 | `note` | text | One short note |

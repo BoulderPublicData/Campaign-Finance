@@ -141,6 +141,42 @@ def outcomes() -> tuple[pd.DataFrame, pd.DataFrame]:
     return cand, meas
 
 
+KEY = ["committee_number", "target_kind", "office", "candidate_name_ballot", "measure"]
+
+
+def row_problems(x: pd.DataFrame) -> list[str]:
+    """Rules every hand-maintained row must meet (the lookup is read as strings)."""
+    out = []
+    dup = x[x.duplicated(KEY, keep=False)]
+    if len(dup):
+        out.append(f"duplicate targets: {sorted(set(dup.committee_number))}")
+    cand = x.target_kind.eq("candidate")
+    on = cand & x.status.eq("on_ballot")
+    bad = x[on & (~x.office.isin(["council", "mayor"]) | x.candidate_name_ballot.eq(""))]
+    if len(bad):
+        out.append(
+            f"on-ballot candidate rows need office and ballot name: {sorted(set(bad.committee_number))}"
+        )
+    bad = x[cand & ~x.side.isin(["support", "oppose"])]
+    if len(bad):
+        out.append(f"candidate rows need side support/oppose: {sorted(set(bad.committee_number))}")
+    bad = x[x.target_kind.eq("measure") & x.status.eq("on_ballot") & x.measure.eq("")]
+    if len(bad):
+        out.append(f"on-ballot measure rows need a measure: {sorted(set(bad.committee_number))}")
+    bad = x[~x.target_kind.isin(["candidate", "measure"]) & x.status.ne("unknown")]
+    if len(bad):
+        out.append(
+            f"rows without a target must be status unknown: {sorted(set(bad.committee_number))}"
+        )
+    bad = x[x.confidence.ne("high") & x.note.str.strip().eq("")]
+    if len(bad):
+        out.append(f"medium/low rows need a note: {sorted(set(bad.committee_number))}")
+    bad = x[x.evidence_url.ne("") & ~x.evidence_url.str.match(r"https?://")]
+    if len(bad):
+        out.append(f"evidence_url must be a URL: {sorted(set(bad.committee_number))}")
+    return out
+
+
 def build() -> pd.DataFrame:
     x = pd.read_csv(XWALK, dtype=str, keep_default_na=False)
     k = pd.read_csv(config.DATASET / "committees.csv")
@@ -160,6 +196,7 @@ def build() -> pd.DataFrame:
         bad = set(x[col]) - allowed
         if bad:
             problems.append(f"{col}: unexpected values {sorted(bad)}")
+    problems += row_problems(x)
     cand, meas = outcomes()
     x["election_year"] = x.election_year.astype(int)
     c = x[x.target_kind == "candidate"].merge(
@@ -199,7 +236,10 @@ def build() -> pd.DataFrame:
     side_won[m_ok & out.side.eq("support")] = out.passed[m_ok & out.side.eq("support")].astype(bool)
     side_won[m_ok & out.side.eq("oppose")] = ~out.passed[m_ok & out.side.eq("oppose")].astype(bool)
     c_ok = out.target_kind.eq("candidate") & out.elected.notna()
-    side_won[c_ok] = out.elected[c_ok].astype(bool)
+    side_won[c_ok & out.side.eq("support")] = out.elected[c_ok & out.side.eq("support")].astype(
+        bool
+    )
+    side_won[c_ok & out.side.eq("oppose")] = ~out.elected[c_ok & out.side.eq("oppose")].astype(bool)
     out["side_won"] = side_won
     cols = [
         "election_year",
