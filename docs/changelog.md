@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-10: committee crosswalk research
+
+- Slate and independent-expenditure committees now have one candidate (or measure) row
+  per confirmed target, from news coverage and the groups' own endorsement pages: 28
+  of the 36 researched were confirmed, and 9 committees in all still have no confirmed
+  target. The crosswalk grew from 285 to 386 rows.
+- Ballot-measure rows re-sourced: rows resting only on a personal blog fell from 34 to
+  10, and those 10 are now medium or low confidence. End the Muni (2020) is recorded as
+  a failed petition, with its 2C row kept at low confidence.
+- Fixed `side_won` for committees that opposed a candidate: an opposed candidate who
+  lost is now a win (WFP National PAC vs. Bob Yates, 2023).
+- `scripts/crosswalk.py` validates every lookup row, with new tests in
+  `tests/test_crosswalk.py`. The `measure_money` canned query splits a multi-target
+  committee's totals across its targets.
+
 ## 2026-12-09: Aquiles La Grave post-election report
 
 - Aquiles La Grave for Mayor's 30th-day-after-election report (statement 4010, dated

@@ -62,8 +62,8 @@ IEO independent expenditure only. The city replaced ISC with BMC in 2019.
 
 | target_kind | committees |
 |---|---|
-| candidate | 118 |
-| independent_expenditure | 12 |
+| candidate | 144 |
+| independent_expenditure | 4 |
 | measure | 68 |
 | none | 3 |
-| slate | 21 |
+| slate | 2 |

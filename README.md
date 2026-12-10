@@ -47,7 +47,7 @@ This repo:
 | `contributions-as-filed.csv` | contribution row as the city publishes it | 18,920 |
 | `expenditures-as-filed.csv` | expenditure row as the city publishes it | 6,706 |
 | `committees.csv` | committee, with totals by contribution type | 219 |
-| `committee-crosswalk.csv` | committee × candidate or measure it campaigned on, with results | 285 |
+| `committee-crosswalk.csv` | committee × candidate or measure it campaigned on, with results | 386 |
 | `statements.csv` | filed statement, with the city's summary and reconciliation flags | 1,264 |
 | `provenance.csv` | source export: URL, request, retrieval time, SHA-256, repairs | 24 |
 
@@ -88,8 +88,10 @@ post-election reports were due.
 - **No addresses.** The city's exports have no contributor addresses, occupations or
   employers for any year.
 - **The crosswalk is hand-checked research.** Each row has a confidence and, where it
-  is not obvious from the committee's name, a source. Slates and independent
-  expenditures often have no confirmed targets.
+  is not obvious from the committee's name, a source. Slate and independent-expenditure
+  committees have one row per confirmed candidate or measure; 9 of them still have no
+  confirmed target. A committee's money belongs to the committee: summing committee
+  totals over its several targets double-counts (data dictionary §5).
 - **The city edits filings in place.** A later refresh can change earlier numbers; the
   manifest and git history keep each fetch.
 
