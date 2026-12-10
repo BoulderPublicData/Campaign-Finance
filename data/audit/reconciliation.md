@@ -6,10 +6,10 @@ the statement level. See AGENTS.md §2.5.
 
 | Check | Passed | Of | Note |
 |---|---:|---:|---|
-| Statement reports downloaded | 1,264 | 1,264 | every statement in the exports has its report page |
-| Statements whose rows match the report | 1,264 | 1,264 | 0 row differences (statement-row-differences.csv) |
-| Statements whose totals match the report summary | 1,226 | 1,226 | 38 reports have no summary (independent expenditures) |
-| Statements whose matching total matches 'To Be Matched' | 709 | 709 |  |
+| Statement reports downloaded | 1,267 | 1,267 | every statement in the exports has its report page |
+| Statements whose rows match the report | 1,267 | 1,267 | 0 row differences (statement-row-differences.csv) |
+| Statements whose totals match the report summary | 1,229 | 1,229 | 38 reports have no summary (independent expenditures) |
+| Statements whose matching total matches 'To Be Matched' | 712 | 712 |  |
 | Amendment arithmetic (as filed − current = dropped rows) | 2 | 2 |  |
 
 ## By election year (as filed)
@@ -27,7 +27,7 @@ the statement level. See AGENTS.md §2.5.
 | 2023 | 162 | 162 | 152 | 152 | $211,013.33 | $345,553.68 |
 | 2024 | 8 | 8 | 8 | 8 | $51,152.92 | $47,570.86 |
 | 2025 | 104 | 104 | 95 | 95 | $135,405.00 | $227,167.13 |
-| 2026 | 148 | 148 | 136 | 136 | $249,166.70 | $374,228.44 |
+| 2026 | 151 | 151 | 139 | 139 | $248,977.70 | $388,874.95 |
 
 As-filed totals include amended and amending rows, as the city's summaries do;
 the current tables (`contributions.csv`, `expenditures.csv`) drop them

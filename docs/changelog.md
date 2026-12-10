@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-10: three more post-election reports
+
+- Three 30th-day-after-election reports appeared in the city's exports: Aaron Brockett
+  for Mayor (statement 4001, dated 2026-12-01: 14 expenditures, $8,035.40), Tara Winer
+  for Council (4003, dated 2026-12-03: one -$189.00 contribution and 10 expenditures,
+  $5,266.92) and Rachel Rose for Boulder (4005, dated 2026-12-03: 5 expenditures,
+  $1,344.19). No earlier rows changed. All 1,267 statements reconcile.
+- Together with Taishya Adams filed a post-election report (statement 4000, $10,826.42 in
+  expenditures) that is on the city's report list but not yet in its exports.
+
 ## 2026-12-10: committee crosswalk research
 
 - Slate and independent-expenditure committees now have one candidate (or measure) row
