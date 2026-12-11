@@ -35,7 +35,8 @@ def main(argv=None) -> int:
             fargs += ["--year", str(args.year)]
         elif args.since:
             fargs += ["--since", str(args.since)]
-        fetch.main(fargs)
+        if code := fetch.main(fargs):
+            return code  # city site down: keep the processed data as it was
     clean.write(clean.build(config.YEARS))
     statements.main([])
     crosswalk.main([])

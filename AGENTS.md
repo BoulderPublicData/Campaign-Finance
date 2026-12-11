@@ -123,6 +123,7 @@ CI also rebuilds from the originals and fails if any committed table changes.
 | **Slates and IE committees** | Most now have one `candidate` row per confirmed endorsee; 9 still have no confirmed target. Their totals are shared by all their targets. | Do not infer targets from spending alone; add rows only with a cited source and a note saying "Slate endorsement:" or "Independent expenditure:". Never sum committee totals over targets without splitting them. |
 | **Committee crosswalk** | Hand-checked, with a confidence per row. Ten rows still rest only on one blog (coloradoandboulderballotissues.blogspot.com) and are marked medium or low. | Prefer news or official sources when revising: high means a page you read names the committee (or its campaign), the target and the side. `scripts/crosswalk.py` and `tests/test_crosswalk.py` fail on a missing committee, a value outside the vocabulary, or a row that breaks the rules in the data dictionary §5. |
 | **Report fetch** | ~1,250 pages; the city's server is slow. | `scripts/fetch.py` waits `CAMPAIGN_FINANCE_HTTP_DELAY` seconds (0.5) between pages and fetches only missing ones unless `--refresh`. |
+| **City site outages** | When its database is down, the city's app answers HTTP 200 with "Connection could not be established" and an SQLSTATE dump. | `scripts/fetch.py` raises `CitySiteDown` and stores nothing; the pipeline exits 2 without rebuilding. Wait and rerun. |
 
 ### 3a. Long runs and the working tree
 

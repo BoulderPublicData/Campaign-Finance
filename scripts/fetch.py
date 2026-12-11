@@ -14,6 +14,9 @@ Rules (AGENTS.md §2.4):
   keeps every earlier copy; an unchanged file only gets a new ``checked_at``.
   The city edits filings in place, so refreshing is how corrections arrive.
 - Every file has a manifest entry: url, bytes, sha256, retrieved_at, checked_at.
+- When the city's database is down, its pages still answer HTTP 200 with an
+  error message. Such a body is never stored: the fetch stops with
+  ``CitySiteDown`` and the files on disk stay as they were.
 """
 
 from __future__ import annotations
@@ -54,8 +57,23 @@ def save_manifest(m: dict) -> None:
     config.MANIFEST.write_text(json.dumps(m, indent=2, sort_keys=True) + "\n")
 
 
+# Text the city's PHP pages print, with HTTP 200, when they cannot reach the database.
+OUTAGE_MARKERS = (b"Connection could not be established", b"SQLSTATE")
+
+
+class CitySiteDown(RuntimeError):
+    """The city's site answered with its database-error page."""
+
+
+def check_body(url: str, body: bytes) -> None:
+    """Raise ``CitySiteDown`` if ``body`` is the city's database-error page."""
+    if any(mark in body for mark in OUTAGE_MARKERS):
+        raise CitySiteDown(f"city site returned a database error for {url}; nothing stored")
+
+
 def _store(m: dict, src, body: bytes, extra: dict) -> str:
     """Write ``body`` for ``src`` unless unchanged; return 'new'|'changed'|'unchanged'."""
+    check_body(src.url, body)
     entry = m["files"].get(src.key)
     digest = sha256(body)
     ts = now()
@@ -179,9 +197,14 @@ def main(argv=None) -> int:
     if args.verify:
         return 1 if verify(m) else 0
     years = select_years(args)
-    fetch_exports(m, years, args.refresh)
-    if not args.exports_only:
-        fetch_statements(m, years, args.refresh)
+    try:
+        fetch_exports(m, years, args.refresh)
+        if not args.exports_only:
+            fetch_statements(m, years, args.refresh)
+    except CitySiteDown as exc:
+        save_manifest(m)
+        log.error("city site down", error=str(exc))
+        return 2
     save_manifest(m)
     return 0
 
