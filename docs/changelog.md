@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-11: guard against city site outages
+
+- On 2026-12-10 the city's election app briefly lost its database. Its pages still
+  answer HTTP 200 during an outage, with an error message where the data should be.
+  `scripts/fetch.py` now refuses to store such a page (`CitySiteDown`), and
+  `scripts/pipeline.py` stops before rebuilding, so an outage can no longer replace an
+  export or statement report. No data changed.
+
 ## 2026-12-10: four more post-election reports
 
 - Four 30th-day-after-election reports appeared in the city's exports: Aaron Brockett
