@@ -1185,9 +1185,11 @@ statement_id,election_year,committee_number,committee_name,report,filing_date,n_
 3926,2026,2026-OCC-009,Benita for Boulder,21st day before election,2026-10-13,12,932.5,900.0,1,1000.0,2026-10-13 20:39:01,True,932.5,1000.0,900.0,275.0,0.0,202.5,8850.0,9052.5,6190.66,True,True,True
 3933,2026,2026-OCC-009,Benita for Boulder,14th day before election,2026-10-20,7,575.0,575.0,4,2967.08,2026-10-20 21:42:08,True,575.0,2967.08,575.0,175.0,0.0,202.5,9425.0,9627.5,9157.74,True,True,True
 3967,2026,2026-OCC-009,Benita for Boulder,Thursday before election,2026-10-29,3,200.0,0.0,3,759.5,2026-10-29 23:39:20,True,200.0,759.5,0.0,0.0,0.0,202.5,9425.0,9827.5,9917.24,True,True,True
+3998,2026,2026-OCC-009,Benita for Boulder,30th day after election,2026-12-03,1,100.0,0.0,10,8814.0,2026-12-03 16:49:19,True,100.0,8814.0,0.0,0.0,0.0,202.5,9425.0,9927.5,18731.24,True,True,True
 3903,2026,2026-OCC-010,Grateful Fred Instead,28th day before election,2026-10-06,4,1075.0,0.0,2,1072.5,2026-10-06 19:48:14,True,1075.0,1072.5,0.0,0.0,1000.0,0.0,0.0,1075.0,1072.5,True,True,True
 3929,2026,2026-OCC-010,Grateful Fred Instead,21st day before election,2026-10-13,2,300.0,0.0,1,245.07,2026-10-13 20:37:35,True,300.0,245.07,0.0,0.0,0.0,0.0,0.0,1375.0,1317.57,True,True,True
 3971,2026,2026-OCC-010,Grateful Fred Instead,Thursday before election,2026-10-30,2,35.0,0.0,1,90.73,2026-10-30 09:10:12,True,35.0,90.73,0.0,0.0,0.0,0.0,0.0,1410.0,1408.3,True,True,True
+4014,2026,2026-OCC-010,Grateful Fred Instead,30th day after election,2026-12-14,0,0.0,0.0,1,1.7,2026-12-14 07:44:17,True,0.0,1.7,0.0,0.0,0.0,0.0,0.0,1410.0,1410.0,True,True,True
 2840,2026,2026-OCC-011,Jamieson for Boulder,3 days after committee certification,2026-08-14,1,50.0,0.0,0,0.0,2026-08-14 10:30:55,True,50.0,0.0,0.0,0.0,50.0,0.0,0.0,50.0,0.0,True,True,True
 3859,2026,2026-OCC-011,Jamieson for Boulder,Additional Matching Funds,2026-09-17,102,9275.0,9275.0,6,1729.01,2026-09-17 09:57:44,True,9275.0,1729.01,9275.0,2550.0,0.0,0.0,9275.0,9325.0,1729.01,True,True,True
 3871,2026,2026-OCC-011,Jamieson for Boulder,42nd day before election,2026-09-22,4,350.0,350.0,4,845.36,2026-09-22 12:08:46,True,350.0,845.36,350.0,100.0,0.0,0.0,9625.0,9675.0,2574.37,True,True,True
@@ -1219,6 +1221,7 @@ statement_id,election_year,committee_number,committee_name,report,filing_date,n_
 3935,2026,2026-OCC-016,"Jamillah, A New Voice for Boulder",21st day before election,2026-10-15,5,400.0,400.0,4,939.11,2026-10-15 19:22:23,True,400.0,939.11,400.0,125.0,0.0,100.0,7251.37,7766.37,4581.54,True,True,True
 3957,2026,2026-OCC-016,"Jamillah, A New Voice for Boulder",14th day before election,2026-10-20,2,100.0,100.0,21,309.31,2026-10-20 22:55:22,True,100.0,309.31,100.0,50.0,0.0,100.0,7351.37,7866.37,4890.85,True,True,True
 3987,2026,2026-OCC-016,"Jamillah, A New Voice for Boulder",Thursday before election,2026-10-29,1,25.0,25.0,9,3043.0,2026-10-29 23:01:49,True,25.0,3043.0,25.0,25.0,0.0,100.0,7376.37,7891.37,7933.85,True,True,True
+4009,2026,2026-OCC-016,"Jamillah, A New Voice for Boulder",30th day after election,2026-12-03,4,-1509.86,50.0,22,5558.21,2026-12-03 21:56:41,True,-1509.86,5558.21,50.0,25.0,141.85,100.0,7426.37,6381.51,13492.06,True,True,True
 2845,2026,2026-OCC-018,Sam Fuqua For Boulder,3 days after committee certification,2026-08-26,17,1560.86,1160.86,2,53.0,2026-08-26 16:17:13,True,1560.86,53.0,1160.86,385.86,500.0,0.0,1160.86,1560.86,53.0,True,True,True
 2852,2026,2026-OCC-018,Sam Fuqua For Boulder,Additional Matching Funds,2026-08-26,107,6200.14,6200.14,2,117.06,2026-08-26 16:53:52,True,6200.14,117.06,6200.14,2514.14,0.0,0.0,7361.0,7761.0,170.06,True,True,True
 3868,2026,2026-OCC-018,Sam Fuqua For Boulder,42nd day before election,2026-09-22,29,2020.0,2020.0,6,1444.23,2026-09-22 09:38:41,True,2020.0,1444.23,2020.0,725.0,0.0,0.0,9381.0,9781.0,1614.29,True,True,True
@@ -1267,3 +1270,4 @@ statement_id,election_year,committee_number,committee_name,report,filing_date,n_
 3899,2026,2026-UCC-026,Open Boulder 2026 UCC,28th day before election,2026-10-06,19,1850.0,0.0,0,0.0,2026-10-06 16:36:43,True,1850.0,0.0,,,,0.0,,2050.0,0.0,True,True,
 3938,2026,2026-UCC-026,Open Boulder 2026 UCC,14th day before election,2026-10-20,0,0.0,0.0,3,1370.83,2026-10-20 16:31:00,True,0.0,1370.83,,,,0.0,,2050.0,1370.83,True,True,
 3979,2026,2026-UCC-026,Open Boulder 2026 UCC,Thursday before election,2026-10-29,0,0.0,0.0,1,-56.25,2026-10-29 13:25:01,True,0.0,-56.25,,,,0.0,,2050.0,1314.58,True,True,
+3993,2026,2026-UCC-026,Open Boulder 2026 UCC,30th day after election,2026-12-03,0,0.0,0.0,3,632.81,2026-12-03 18:26:24,True,0.0,632.81,,,,0.0,,2050.0,1947.39,True,True,
