@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-14: four more post-election reports
+
+- Four 30th-day-after-election reports appeared in the city's exports: Benita for
+  Boulder (statement 3998, dated 2026-12-03: one $100.00 contribution and 10
+  expenditures, $8,814.00), Jamillah, A New Voice for Boulder (4009, dated 2026-12-03:
+  four refunds, -$1,509.86, and 22 expenditures, $5,558.21), Open Boulder 2026 UCC
+  (3993, dated 2026-12-03: 3 expenditures, $632.81) and Grateful Fred Instead (4014,
+  dated 2026-12-14: one $1.70 expenditure). No earlier rows changed. All 1,272
+  statements reconcile.
+
 ## 2026-12-11: guard against city site outages
 
 - On 2026-12-10 the city's election app briefly lost its database. Its pages still
