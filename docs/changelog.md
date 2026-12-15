@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-15: two late reports
+
+- Two statements dated 2026-12-14 appeared in the city's exports: Jameson "Jamo"
+  Goldstein's committee filed its Thursday-before-election report late (statement 4016:
+  8 expenditures, $521.84, dated 2026-10-20 to 2026-10-27), and Open Boulder 2026 UCC
+  filed a 60th-day-after-election report (4015: one $102.61 expenditure, its final
+  balance given to the Open Boulder Foundation). No earlier rows changed. All 1,274
+  statements reconcile.
+
 ## 2026-12-14: four more post-election reports
 
 - Four 30th-day-after-election reports appeared in the city's exports: Benita for
