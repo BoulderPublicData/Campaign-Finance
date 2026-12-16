@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-16: Vacancy to Vitality linked to 2J
+
+- At the owner's call, the crosswalk now links Vacancy to Vitality (2026-BMC-001) to Ballot
+  Issue 2J, the homes-only vacancy tax that council referred after the committee dropped its
+  own petition, on the support side, so its side is marked as having won. The link is marked
+  low confidence: the committee kept its website through the election but reported no other
+  spending, and no source confirms it campaigned for 2J. No filing changed.
+
 ## 2026-12-15: two late reports
 
 - Two statements dated 2026-12-14 appeared in the city's exports: Jameson "Jamo"
