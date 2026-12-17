@@ -1,5 +1,49 @@
 # Changelog
 
+## 2026-12-17: consistency pass
+
+**Breaking changes** (column renames and removals, approved by the owner):
+
+| Table | Change |
+|---|---|
+| contributions, expenditures (both views) | `committee_name_as_filed` dropped (it always equaled `committee_name`); `amended_date` moved to `statements.csv`; new `transaction_date_as_filed` |
+| contributions, expenditures (current) | `amends_*_id` dropped (it pointed at rows only in the as-filed tables) |
+| contributions-as-filed, expenditures-as-filed | `is_superseded` dropped (use `superseded_by` is not blank); `amends_*_id` moved to the end, before `superseded_by` |
+| committees | `committee_type_label` dropped (it always equaled `committee_type`) |
+| statements | `n_contributions` / `n_expenditures` renamed `n_contribution_rows` / `n_expenditure_rows` (they count as-filed rows); `rows_reconcile` / `totals_reconcile` dropped (always true; kept in `data/audit/statements-reconciliation.csv`); `amended_date` added |
+| provenance | `rows` renamed `n_rows` |
+| data/lookups/committee-crosswalk.csv | `committee_name` dropped (the build takes it from `committees.csv`) |
+
+**Changed values:**
+
+- **Mistyped transaction dates.** 61 rows (44 contributions, 17 expenditures) dated more
+  than 3 years before or 2 years after the election, or more than 180 days after their
+  statement was filed (2917, 1923, 2027 on a 2026 report), now have a blank
+  `transaction_date` and `days_before_election`; the filed date is in
+  `transaction_date_as_filed`. Committee first/last dates no longer show them.
+- **Ranked-choice mayor races.** Eliminated candidates' `votes` are their tally in the
+  last round they were in (Nicole Speer 6,369 in 2023, not 0), and `rank` follows the
+  round they lasted to. Winners and council results are unchanged.
+
+**Non-breaking fixes:**
+
+- **Database types.** `campaign-finance.db` now declares each column's type. Before,
+  columns blank in the first rows (`amends_contribution_id`, `superseded_by`, several
+  `reported_*` totals) were stored as text, so `WHERE amends_contribution_id = 14774`
+  found nothing and comparisons sorted as strings.
+- **Crosswalk.** `contest` is now filled for the 129 slate and independent-expenditure
+  candidate rows that lacked it.
+- **Names.** Ten acronyms (USPS, NGP, CKZ …) stay in capitals when a name typed in all
+  caps is re-cased: 55 name cells changed. No amount changed.
+- **Checks.** The amendment check in `scripts/reconcile.py` now compares the dropped rows
+  with `data/audit/amendments.csv` (it could not fail before), and a new check fails if
+  a non-IEO report has no summary. New tests cover amendment chains, amount and date
+  parsing, and the database types.
+- **Recipes.** The candidate and ballot-measure recipes no longer count a slate or
+  multi-measure committee's money once per target; they now match the canned queries.
+- **Docs.** Fixed stale counts and claims, documented mistyped transaction years, negative
+  amounts, the amendment-chain rule and boolean encoding, and cut repeated passages.
+
 ## 2026-12-16: Vacancy to Vitality linked to 2J
 
 - At the owner's call, the crosswalk now links Vacancy to Vitality (2026-BMC-001) to Ballot

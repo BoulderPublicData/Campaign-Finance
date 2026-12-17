@@ -1,5 +1,3 @@
-import re
-
 from scripts import config, schema
 from scripts.publish import column_descriptions
 
@@ -21,13 +19,9 @@ def test_dictionary_documents_every_column():
 
 
 def test_dictionary_documents_crosswalk_columns():
-    from scripts import crosswalk  # noqa: F401
-
     doc = _documented()["committee-crosswalk.csv"]
-    out = config.DATASET / "committee-crosswalk.csv"
-    if out.exists():
-        header = out.read_text().splitlines()[0].split(",")
-        assert list(doc) == header
+    header = (config.DATASET / "committee-crosswalk.csv").read_text().splitlines()[0]
+    assert list(doc) == header.split(",")
 
 
 def test_processed_headers_match_schema():
@@ -40,9 +34,8 @@ def test_processed_headers_match_schema():
         p = config.DATASET / csv
         if p.exists():
             assert p.read_text().splitlines()[0].split(",") == cols
-    p = config.DATASET / "contributions-as-filed.csv"
-    if p.exists():
-        assert re.split(",", p.read_text().splitlines()[0])[-2:] == [
-            "is_superseded",
-            "superseded_by",
-        ]
+    for csv, cols in (
+        ("contributions-as-filed.csv", schema.CONTRIBUTION_FILED_COLUMNS),
+        ("expenditures-as-filed.csv", schema.EXPENDITURE_FILED_COLUMNS),
+    ):
+        assert (config.DATASET / csv).read_text().splitlines()[0].split(",") == cols

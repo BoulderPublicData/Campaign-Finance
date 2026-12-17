@@ -9,8 +9,9 @@ ballot measures they campaigned on.
 > **🦆 Datasette Lite (one click, no install):**
 > [**Open the dataset in your browser →**](https://lite.datasette.io/?url=https://github.com/BoulderPublicData/Campaign-Finance/releases/download/latest/campaign-finance.db&metadata=https://github.com/BoulderPublicData/Campaign-Finance/releases/download/latest/metadata.yaml)
 >
-> SQL editor, facets, canned queries and a JSON API. Rebuilt and re-released on every
-> push to `main` by [`.github/workflows/publish.yml`](.github/workflows/publish.yml).
+> SQL editor, facets, canned queries and a JSON API. Rebuilt and re-released by
+> [`.github/workflows/publish.yml`](.github/workflows/publish.yml) whenever a push to
+> `main` changes the tables or the data dictionary.
 > Direct downloads from the [latest release](https://github.com/BoulderPublicData/Campaign-Finance/releases/tag/latest):
 > `campaign-finance.db`, `metadata.yaml`, and `campaign-finance-excel.zip` (the CSVs
 > saved so Excel opens them correctly by double-click).
@@ -73,24 +74,23 @@ Committees by year (all types) and money reported (current tables, amendments re
 | 2026 | general | 28 | $247,568 | $415,333 |
 
 The 2016 total is mostly the sugar-sweetened beverage tax (Issue 2H): about $1.04 million
-raised for it and $1.15 million against. Data were last refreshed on 2026-12-15, after the 2026
-post-election reports were due.
+raised for it and $1.15 million against. Data were last refreshed on 2026-12-15, after the
+2026 30th-day-after-election reports were due; the 60th-day reports are due 2027-01-02.
 
 ### What to know before using it
 
 - **Sum the current tables**, not the as-filed ones (see the data dictionary, §8).
 - **Contributions include loans, reimbursements and the candidate's own money.** Filter
   `contribution_type` and `is_from_candidate` for money raised from others.
-- **Names are cleaned, not deduplicated.** `contributor_name_std` makes "Jim Smith" and
-  "James Smith" read alike; it does not decide they are one person, and two people with
-  one name read alike too.
+- **Names are cleaned, not deduplicated** (data dictionary §7).
 - **`is_organization` is a heuristic**, about 3 percent of rows.
-- **No addresses.** The city's exports have no contributor addresses, occupations or
-  employers for any year.
+- **About 60 transaction dates have a mistyped year** (2917, 1923). `transaction_date` is
+  blank for them; the filed date is in `transaction_date_as_filed`.
+- **No addresses, occupations or employers.** The city's exports have none for any year.
 - **The crosswalk is hand-checked research.** Each row has a confidence and, where it
   is not obvious from the committee's name, a source. Slate and independent-expenditure
-  committees have one row per confirmed candidate or measure; 9 of them still have no
-  confirmed target. A committee's money belongs to the committee: summing committee
+  committees have one row per confirmed candidate or measure; 8 of them (and one issue
+  committee) still have no confirmed target. A committee's money belongs to the committee: summing committee
   totals over its several targets double-counts (data dictionary §5).
 - **The city edits filings in place.** A later refresh can change earlier numbers; the
   manifest and git history keep each fetch.
@@ -141,11 +141,10 @@ data/
 │   ├── city-exports/      {year}-contributions.csv, {year}-expenditures.csv
 │   └── statement-reports/ {year}/{statement_id}.html
 ├── processed/campaign-finance/   the published tables
-├── audit/                 reconciliation, summary, repairs, amendments
+├── audit/                 reconciliation, summary, statement checks, repairs, amendments
 └── lookups/               hand-maintained: committee-crosswalk, council-seats, nicknames,
                            organization-overrides; extracted: election-results-city-contests
-scripts/                   fetch, parsers/, clean, names, statements, crosswalk, audit,
-                           reconcile, publish, pipeline
+scripts/                   the pipeline steps (AGENTS.md §1)
 docs/                      data-dictionary, filter-pivot-recipes, glossary, changelog
 ```
 

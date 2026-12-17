@@ -1,6 +1,7 @@
 name: Publish Datasette artifacts
 
-# Build campaign-finance.db + metadata.yaml on every push to main and attach them
+# Build campaign-finance.db + metadata.yaml when a push to main changes the tables,
+# the dictionary or this build, and attach them
 # to a rolling GitHub Release ("latest"). Readers point Datasette Lite at the
 # Release asset (link in README) for a full SQL interface in the browser.
 on:

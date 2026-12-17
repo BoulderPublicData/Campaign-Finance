@@ -5,7 +5,7 @@ Build the Datasette artifacts from the processed CSVs.
     datasette serve data/processed/campaign-finance.db -m data/processed/metadata.yaml
 
 Writes to ``data/processed/`` (all gitignored; the publish workflow attaches
-them to the rolling "latest" GitHub Release on every push to main):
+them to the rolling "latest" GitHub Release when a push to main changes the tables):
 
 - ``campaign-finance.db`` — one SQLite file with the tables ``contributions``,
   ``expenditures`` (current views), ``contributions_as_filed``,
@@ -81,6 +81,22 @@ def column_descriptions() -> dict[str, dict[str, str]]:
     return out
 
 
+# Whole-number columns that are integers by nature; other whole-number columns
+# (a money total that happens to have no cents) stay REAL.
+INTEGER_COLUMNS = re.compile(r"(^n_|^rows$|_id$|_by$|_year$|_election$|votes$|^rank$|^seats$)")
+
+
+def sqlite_types(df: pd.DataFrame) -> dict[str, type]:
+    """SQLite column types from pandas' nullable dtypes (booleans as integers)."""
+    kinds = {"i": float, "u": float, "f": float, "b": int}
+    return {
+        c: int
+        if df[c].dtype.kind in "iu" and INTEGER_COLUMNS.search(c)
+        else kinds.get(df[c].dtype.kind, str)
+        for c in df
+    }
+
+
 def build_db() -> None:
     DB.unlink(missing_ok=True)
     db = sqlite_utils.Database(DB)
@@ -89,19 +105,20 @@ def build_db() -> None:
         if not path.exists():
             log.warning("missing table; skipped", file=csv)
             continue
-        df = pd.read_csv(path, low_memory=False)
+        df = pd.read_csv(path, low_memory=False).convert_dtypes()
         records = df.astype(object).where(df.notna(), None).to_dict("records")
-        db[table].insert_all(records, pk=pk, batch_size=2000)
+        # Declare every column's type: sqlite-utils otherwise guesses from the first
+        # batch, and a column blank there (amends_contribution_id) becomes TEXT.
+        db[table].insert_all(records, pk=pk, batch_size=2000, columns=sqlite_types(df))
         for cols in INDEXES.get(table, []):
             db[table].create_index(cols, if_not_exists=True)
         log.info("table", name=table, rows=len(df))
     db.create_view(
         "contributions_with_committee",
         """
-        SELECT c.*, k.committee_type_label, x.target_kind, x.office, x.candidate_name_ballot,
+        SELECT c.*, x.target_kind, x.office, x.candidate_name_ballot,
                x.measure, x.side, x.side_won
         FROM contributions c
-        JOIN committees k USING (committee_number)
         LEFT JOIN committee_crosswalk x
           ON x.committee_number = c.committee_number AND x.target_kind IN ('candidate', 'measure')
          AND (SELECT COUNT(*) FROM committee_crosswalk x2
@@ -112,7 +129,7 @@ def build_db() -> None:
     db.create_view(
         "committee_results",
         """
-        SELECT k.election_year, k.committee_number, k.committee_name, k.committee_type_label,
+        SELECT k.election_year, k.committee_number, k.committee_name, k.committee_type,
                x.target_kind, x.office, x.candidate_name_ballot, x.measure, x.side, x.votes,
                x.elected, x.passed, x.side_won, k.contributions_total, k.expenditures_total
         FROM committees k LEFT JOIN committee_crosswalk x USING (committee_number)
@@ -135,9 +152,9 @@ def build_metadata() -> None:
             "is_from_candidate",
         ],
         "expenditures": ["election_year", "committee_type", "report"],
-        "committees": ["election_year", "committee_type_label"],
+        "committees": ["election_year", "committee_type"],
         "committee_crosswalk": ["election_year", "target_kind", "side", "status", "confidence"],
-        "statements": ["election_year", "report", "rows_reconcile", "totals_reconcile"],
+        "statements": ["election_year", "report", "has_summary"],
     }
     titles = {
         "contributions": "Contributions (current: amended rows resolved)",
@@ -145,7 +162,7 @@ def build_metadata() -> None:
         "contributions_as_filed": "Contributions as filed (every row, amendments flagged)",
         "expenditures_as_filed": "Expenditures as filed (every row, amendments flagged)",
         "committees": "Committees, with totals",
-        "statements": "Filed statements, reconciled with the city's reports",
+        "statements": "Filed statements, with the city's summary totals",
         "committee_crosswalk": "What each committee campaigned on, with results",
         "provenance": "Source files",
     }
@@ -179,7 +196,7 @@ def build_metadata() -> None:
                     "raised_by_committee": {
                         "title": "Raised and spent by committee, one election year",
                         "sql": (
-                            "SELECT committee_name, committee_type_label, contributions_total, "
+                            "SELECT committee_name, committee_type, contributions_total, "
                             "expenditures_total FROM committees WHERE election_year = :year "
                             "ORDER BY contributions_total DESC"
                         ),
@@ -190,7 +207,8 @@ def build_metadata() -> None:
                         "sql": (
                             "SELECT contributor_name_std, is_organization, COUNT(*) AS gifts, "
                             "SUM(amount) AS total, COUNT(DISTINCT committee_number) AS committees "
-                            "FROM contributions WHERE NOT is_anonymous AND NOT is_from_candidate "
+                            "FROM contributions WHERE NOT is_anonymous AND contributor_name <> 'Anonymous' "
+                            "AND NOT is_from_candidate "
                             "AND contribution_type IN ('Monetary', 'In-Kind') "
                             "GROUP BY contributor_name_std, is_organization ORDER BY total DESC LIMIT 100"
                         ),
@@ -225,7 +243,7 @@ def build_metadata() -> None:
                             "contributions_total, expenditures_total, "
                             "ROUND(expenditures_total / NULLIF(votes, 0), 2) AS spent_per_vote "
                             "FROM committee_results WHERE target_kind = 'candidate' "
-                            "AND committee_type_label = 'Official Candidate Committee' "
+                            "AND committee_type = 'Official Candidate Committee' "
                             "ORDER BY election_year DESC, office, votes DESC"
                         ),
                     },

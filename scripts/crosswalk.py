@@ -12,8 +12,8 @@ Inputs (hand-maintained, in ``data/lookups/``):
   ``slate`` / ``independent_expenditure`` / ``none``, with status,
   confidence, evidence URL and a note. Every committee in ``committees.csv``
   must appear. See docs/data-dictionary.md §5 for the vocabulary.
-- ``council-seats.csv`` — seats up per election and office, and any winner who
-  was not in the top N by votes (shorter terms), from cited sources.
+- ``council-seats.csv`` — seats up per election and office, from cited
+  sources. The top N by votes are elected.
 
 Derived (committed, small):
 
@@ -68,21 +68,31 @@ def refresh_results() -> pd.DataFrame:
             ["measure", "recall"]
         ) | s.candidate_or_option.str.lower().isin(["yes", "no"])
         cand = s[~is_measure & s.contest.str.contains(r"(?i)council|mayor", regex=True)].copy()
+        # Ranked-choice rows are "Name | Round k" (votes moved in round k) and
+        # "Name | Final"; the running tally after round k is the sum of rounds 1..k.
+        cand["round"] = pd.to_numeric(cand.candidate_or_option.str.extract(r"\| Round (\d+)$")[0])
         rcv = cand.contest_type.eq("ranked_choice")
-        cand = cand[~rcv | cand.candidate_or_option.str.endswith("| Final")]
+        cand = cand[~rcv | cand["round"].notna()]
         cand["option"] = (
-            cand.candidate_or_option.str.replace(r" \| Final$", "", regex=True)
+            cand.candidate_or_option.str.replace(r" \| (Final|Round \d+)$", "", regex=True)
             .str.replace(" ", " ")
             .str.strip()
         )
         for (contest, opt), g in cand.groupby(["contest", "option"]):
+            last_round = None
+            if g["round"].notna().any():
+                tally = g.groupby("round").votes.sum().sort_index().cumsum()
+                votes, last_round = tally.max(), int(tally[tally > 0].index.max())
+            else:
+                votes = g.votes.sum()
             rows.append(
                 dict(
                     election_year=y,
                     contest=contest,
                     office="mayor" if "mayor" in contest.lower() else "council",
                     option=opt,
-                    votes=int(g.votes.sum()),
+                    votes=int(votes),
+                    last_round=last_round,
                     source_file=name,
                 )
             )
@@ -100,7 +110,7 @@ def refresh_results() -> pd.DataFrame:
                     source_file=name,
                 )
             )
-    out = pd.DataFrame(rows)
+    out = pd.DataFrame(rows).astype({"last_round": "Int64"})
     out.insert(len(out.columns), "election_results_commit", ELECTION_RESULTS_COMMIT)
     out.to_csv(RESULTS, index=False, lineterminator="\n")
     log.info("wrote", file=str(config.display_path(RESULTS)), rows=len(out))
@@ -111,21 +121,17 @@ def outcomes() -> tuple[pd.DataFrame, pd.DataFrame]:
     r = pd.read_csv(RESULTS, dtype={"measure": str})
     seats = pd.read_csv(SEATS, keep_default_na=False)
     cand = r[r.office.isin(["council", "mayor"])].copy()
+    # Ranked-choice: a candidate who lasted more rounds places higher; then by votes.
+    key = cand.last_round.fillna(0) * 10**9 + cand.votes
     cand["rank"] = (
-        cand.groupby(["election_year", "office"])
-        .votes.rank(ascending=False, method="min")
+        key.groupby([cand.election_year, cand.office])
+        .rank(ascending=False, method="min")
         .astype(int)
     )
     cand = cand.merge(
         seats[["election_year", "office", "seats"]], on=["election_year", "office"], how="left"
     )
     cand["elected"] = cand["rank"] <= cand.seats
-    over = config.LOOKUPS / "council-winners-overrides.csv"
-    if over.exists():
-        o = pd.read_csv(over, keep_default_na=False)
-        for x in o.itertuples():
-            m = (cand.election_year == x.election_year) & (cand.option == x.candidate_name_ballot)
-            cand.loc[m, "elected"] = str(x.elected).lower() == "true"
     meas = (
         r[r.office == "measure"]
         .pivot_table(
@@ -200,10 +206,11 @@ def build() -> pd.DataFrame:
     cand, meas = outcomes()
     x["election_year"] = x.election_year.astype(int)
     c = x[x.target_kind == "candidate"].merge(
-        cand[["election_year", "office", "option", "votes", "rank", "seats", "elected"]],
+        cand[["election_year", "office", "option", "contest", "votes", "rank", "seats", "elected"]],
         left_on=["election_year", "office", "candidate_name_ballot"],
         right_on=["election_year", "office", "option"],
         how="left",
+        suffixes=("", "_sov"),
     )
     unmatched = c[(c.status == "on_ballot") & c.votes.isna()]
     if len(unmatched):
@@ -222,25 +229,22 @@ def build() -> pd.DataFrame:
             "measures marked on_ballot but not in the results: "
             + "; ".join(f"{r.election_year} {r.measure}" for r in unmatched.itertuples())
         )
-    m["contest"] = m.contest_sov.where(m.contest_sov.notna(), m.contest)
+    for f in (c, m):  # the contest as named in the Statement of Votes, when on the ballot
+        f["contest"] = f.contest_sov.where(f.contest_sov.notna(), f.contest)
     other = x[~x.target_kind.isin(["candidate", "measure"])]
     out = pd.concat(
-        [c.drop(columns=["option"]), m.drop(columns=["contest_sov"]), other], ignore_index=True
+        [c.drop(columns=["option", "contest_sov"]), m.drop(columns=["contest_sov"]), other],
+        ignore_index=True,
     )
     names = dict(zip(k.committee_number, k.committee_name, strict=True))
     types = dict(zip(k.committee_number, k.committee_type_code, strict=True))
     out["committee_name"] = out.committee_number.map(names)
     out["committee_type_code"] = out.committee_number.map(types)
-    m_ok = out.target_kind.eq("measure") & out.passed.notna()
-    side_won = pd.Series(pd.NA, index=out.index, dtype="boolean")
-    side_won[m_ok & out.side.eq("support")] = out.passed[m_ok & out.side.eq("support")].astype(bool)
-    side_won[m_ok & out.side.eq("oppose")] = ~out.passed[m_ok & out.side.eq("oppose")].astype(bool)
-    c_ok = out.target_kind.eq("candidate") & out.elected.notna()
-    side_won[c_ok & out.side.eq("support")] = out.elected[c_ok & out.side.eq("support")].astype(
-        bool
+    # the target's outcome (measure passed / candidate elected), flipped for "oppose"
+    outcome = out.passed.where(out.target_kind.eq("measure"), out.elected).astype("boolean")
+    out["side_won"] = outcome.where(out.side.eq("support"), ~outcome).where(
+        out.side.isin(["support", "oppose"])
     )
-    side_won[c_ok & out.side.eq("oppose")] = ~out.elected[c_ok & out.side.eq("oppose")].astype(bool)
-    out["side_won"] = side_won
     cols = [
         "election_year",
         "committee_number",

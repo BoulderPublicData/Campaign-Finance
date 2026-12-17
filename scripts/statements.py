@@ -1,6 +1,7 @@
 """
 Build ``statements.csv``: one row per filed statement, with the city's own
-summary totals beside the totals of the export rows, and whether the two agree.
+summary totals beside the totals of the export rows. Whether the two agree is
+written to ``data/audit/statements-reconciliation.csv``.
 
     uv run python -m scripts.statements
 
@@ -26,7 +27,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-from . import config, schema
+from . import clean, config, schema
 from .logging_setup import get_logger
 from .parsers import statement_report
 from .sources import StatementReport
@@ -59,19 +60,20 @@ def build() -> tuple[pd.DataFrame, pd.DataFrame]:
             ]
         ]
         .groupby(keys)
-        .agg(lambda s: s.dropna().iloc[0] if s.notna().any() else np.nan)
+        .first()
         .reset_index()
     )
     ca = c.groupby(keys).agg(
-        n_contributions=("amount", "size"),
+        n_contribution_rows=("amount", "size"),
         contributions_rows_total=("amount", "sum"),
         match_rows_total=("match_submitted_amount", "sum"),
     )
     ea = e.groupby(keys).agg(
-        n_expenditures=("amount", "size"), expenditures_rows_total=("amount", "sum")
+        n_expenditure_rows=("amount", "size"), expenditures_rows_total=("amount", "sum")
     )
-    t = meta.set_index(keys).join(ca).join(ea).reset_index()
-    for col in ("n_contributions", "n_expenditures"):
+    amended = clean.statement_amended_dates(sorted(meta.election_year.unique()))
+    t = meta.set_index(keys).join(amended).join(ca).join(ea).reset_index()
+    for col in ("n_contribution_rows", "n_expenditure_rows"):
         t[col] = t[col].fillna(0).astype(int)
     for col in ("contributions_rows_total", "expenditures_rows_total", "match_rows_total"):
         t[col] = t[col].fillna(0).round(2)

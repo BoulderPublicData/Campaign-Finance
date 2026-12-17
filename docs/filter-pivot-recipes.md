@@ -87,7 +87,9 @@ wide <- c |>
 
 ## 3. Candidates: money and votes
 
-The crosswalk links each committee to what it campaigned on, with results.
+The crosswalk links each committee to what it campaigned on, with results. Keep each
+candidate's own committee (`OCC`): a slate or independent-expenditure committee's
+totals are shared by every candidate it backed or opposed.
 
 **pandas**
 
@@ -96,7 +98,7 @@ k = pd.read_csv(d + "committees.csv")
 x = pd.read_csv(d + "committee-crosswalk.csv")
 
 candidates = (
-    x[x.target_kind == "candidate"]
+    x[(x.target_kind == "candidate") & (x.committee_type_code == "OCC")]
     .merge(
         k[["committee_number", "contributions_total", "expenditures_total"]], on="committee_number"
     )
@@ -122,7 +124,7 @@ k <- read_csv(paste0(d, "committees.csv"))
 x <- read_csv(paste0(d, "committee-crosswalk.csv"))
 
 candidates <- x |>
-  filter(target_kind == "candidate") |>
+  filter(target_kind == "candidate", committee_type_code == "OCC") |>
   inner_join(select(k, committee_number, contributions_total, expenditures_total),
              by = "committee_number") |>
   mutate(spent_per_vote = expenditures_total / votes)
@@ -132,15 +134,22 @@ candidates <- x |>
 
 ## 4. Money for and against each ballot measure
 
-Measure letters repeat across years: always join and group on `election_year` too.
+Measure letters repeat across years: always join and group on `election_year` too. A
+committee that campaigned on several targets has its totals split evenly across them,
+so no dollar is counted twice (data dictionary §5).
 
 **pandas**
 
 ```python
+targets = x.committee_number.value_counts()  # crosswalk rows per committee
 measures = (
     x[x.target_kind == "measure"]
     .merge(
         k[["committee_number", "contributions_total", "expenditures_total"]], on="committee_number"
+    )
+    .assign(
+        contributions_total=lambda t: t.contributions_total / t.committee_number.map(targets),
+        expenditures_total=lambda t: t.expenditures_total / t.committee_number.map(targets),
     )
     .groupby(["election_year", "measure", "side", "passed"], as_index=False)[
         ["contributions_total", "expenditures_total"]
@@ -160,10 +169,11 @@ side_by_side = measures.pivot_table(
 
 ```r
 measures <- x |>
+  add_count(committee_number, name = "targets") |>
   filter(target_kind == "measure") |>
   inner_join(select(k, committee_number, contributions_total), by = "committee_number") |>
   group_by(election_year, measure, passed, side) |>
-  summarise(raised = sum(contributions_total), .groups = "drop") |>
+  summarise(raised = sum(contributions_total / targets), .groups = "drop") |>
   pivot_wider(names_from = side, values_from = raised, values_fill = 0)
 ```
 
@@ -171,8 +181,8 @@ measures <- x |>
 
 ## 5. Largest contributors across committees
 
-`contributor_name_std` groups "Jim Smith" with "James Smith". It is **not** a person ID:
-two people who share a name are added together. Check large totals by hand.
+`contributor_name_std` is not a person ID (data dictionary §7); check large totals by
+hand.
 
 **pandas**
 
@@ -248,4 +258,5 @@ cf[cf.statement_id == 1234].amount.sum()
 4. For money raised from others, filter `is_from_candidate` to FALSE and
    `contribution_type` to Monetary and In-Kind.
 5. To add votes or measure results, open `committee-crosswalk.csv` and use
-   `XLOOKUP(committee_number, ...)` (Sheets: `VLOOKUP`) on `committee_number`.
+   `XLOOKUP` on `committee_number`. It returns only the first match, and about 50
+   committees (slates, multi-measure committees) have several rows.

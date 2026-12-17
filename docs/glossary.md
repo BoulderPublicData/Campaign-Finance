@@ -3,9 +3,10 @@
 Plain-language meanings of the terms used in this dataset. Column-level definitions are
 in [the data dictionary](data-dictionary.md).
 
-**Amendment.** A row that corrects an earlier row. The city keeps both and links them
-(`amends_contribution_id`, `amends_expenditure_id`). The current tables keep only the
-latest version; the as-filed tables keep both (data dictionary §8).
+**Amendment.** A row that corrects an earlier row. The city keeps both and links them.
+The current tables keep only the latest version (or neither, when the amendment cancels
+the row); the as-filed tables keep both, linked by `amends_*_id` and `superseded_by`
+(data dictionary §8).
 
 **Ballot measure committee (BMC).** A committee that raises or spends money to support or
 oppose a city ballot measure. The city's name for issue committees from 2019 on.
@@ -37,12 +38,11 @@ committees file reports with no contributions summary.
 **Issue committee (ISC).** The city's name, through 2018, for a ballot measure committee.
 
 **Matching funds.** Boulder matches part of small contributions to candidates who opt
-in; this dataset has matching requests in every council election year (2015-2023 odd
-years, 2025, 2026). `match_submitted_amount`
-is the part of a gift a committee asked to be matched; the match the city paid is on the
+in; this dataset has matching requests in every odd year 2015-2025, and 2026.
+`match_submitted_amount` is the part of a gift a committee asked to be matched; the match the city paid is on the
 statement reports (`reported_matching_funds_received`).
 
-**Ranked-choice voting (RCV).** Used for Boulder's mayor (2023 and 2026). Voters rank
+**Ranked-choice voting.** Used for Boulder's mayor (2023 and 2026). Voters rank
 candidates; the lowest is eliminated and their votes move to the next choice until one
 candidate has a majority. Mayor `votes` in the crosswalk are the final round.
 
