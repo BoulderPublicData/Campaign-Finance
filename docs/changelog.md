@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-17: consistency pass
+
+- **Database types.** `campaign-finance.db` now declares each column's type. Before,
+  columns blank in the first rows (`amends_contribution_id`, `superseded_by`, several
+  `reported_*` totals) were stored as text, so `WHERE amends_contribution_id = 14774`
+  found nothing and comparisons sorted as strings.
+- **Crosswalk.** `contest` is now filled for the 129 slate and independent-expenditure
+  candidate rows that lacked it. Two committee names in the hand lookup were brought in
+  line with `committees.csv`.
+- **Names.** Ten acronyms (USPS, NGP, CKZ …) stay in capitals when a name typed in all
+  caps is re-cased: 55 name cells changed. No amount changed.
+- **Checks.** The amendment check in `scripts/reconcile.py` now compares the dropped rows
+  with `data/audit/amendments.csv` (it could not fail before), and a new check fails if
+  a non-IEO report has no summary. New tests cover amendment chains, amount and date
+  parsing, and the database types.
+- **Recipes.** The candidate and ballot-measure recipes no longer count a slate or
+  multi-measure committee's money once per target; they now match the canned queries.
+- **Docs.** Fixed stale counts and claims, documented mistyped transaction years, negative
+  amounts, the amendment-chain rule and boolean encoding, and cut repeated passages.
+
 ## 2026-12-16: Vacancy to Vitality linked to 2J
 
 - At the owner's call, the crosswalk now links Vacancy to Vitality (2026-BMC-001) to Ballot

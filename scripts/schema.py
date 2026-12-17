@@ -107,13 +107,14 @@ STATEMENT_COLUMNS = [
 ]
 
 CONTRIBUTION_TYPES = ["Monetary", "In-Kind", "Loan", "Reimbursement"]
-COMMITTEE_TYPES = [
-    "Official Candidate Committee",
-    "Unofficial Candidate Committee",
-    "Issue Committee",
-    "Ballot Measure Committee",
-    "Independent Expenditure Only",
-]
+TYPE_CODES = {
+    "OCC": "Official Candidate Committee",
+    "UCC": "Unofficial Candidate Committee",
+    "ISC": "Issue Committee",
+    "BMC": "Ballot Measure Committee",
+    "IEO": "Independent Expenditure Only",
+}
+COMMITTEE_TYPES = list(TYPE_CODES.values())
 _YEAR = pa.Column(int, pa.Check.in_range(2014, 2100))
 _DATE = pa.Column("string", pa.Check.str_matches(r"^\d{4}-\d{2}-\d{2}$"), nullable=True)
 _CNUM = pa.Column(str, pa.Check.str_matches(r"^\d{4}-(OCC|UCC|ISC|BMC|IEO)-\d{3}$"))

@@ -5,7 +5,7 @@ Build the Datasette artifacts from the processed CSVs.
     datasette serve data/processed/campaign-finance.db -m data/processed/metadata.yaml
 
 Writes to ``data/processed/`` (all gitignored; the publish workflow attaches
-them to the rolling "latest" GitHub Release on every push to main):
+them to the rolling "latest" GitHub Release when a push to main changes the tables):
 
 - ``campaign-finance.db`` — one SQLite file with the tables ``contributions``,
   ``expenditures`` (current views), ``contributions_as_filed``,
@@ -81,6 +81,22 @@ def column_descriptions() -> dict[str, dict[str, str]]:
     return out
 
 
+# Whole-number columns that are integers by nature; other whole-number columns
+# (a money total that happens to have no cents) stay REAL.
+INTEGER_COLUMNS = re.compile(r"(^n_|^rows$|_id$|_by$|_year$|_election$|votes$|^rank$|^seats$)")
+
+
+def sqlite_types(df: pd.DataFrame) -> dict[str, type]:
+    """SQLite column types from pandas' nullable dtypes (booleans as integers)."""
+    kinds = {"i": float, "u": float, "f": float, "b": int}
+    return {
+        c: int
+        if df[c].dtype.kind in "iu" and INTEGER_COLUMNS.search(c)
+        else kinds.get(df[c].dtype.kind, str)
+        for c in df
+    }
+
+
 def build_db() -> None:
     DB.unlink(missing_ok=True)
     db = sqlite_utils.Database(DB)
@@ -89,9 +105,11 @@ def build_db() -> None:
         if not path.exists():
             log.warning("missing table; skipped", file=csv)
             continue
-        df = pd.read_csv(path, low_memory=False)
+        df = pd.read_csv(path, low_memory=False).convert_dtypes()
         records = df.astype(object).where(df.notna(), None).to_dict("records")
-        db[table].insert_all(records, pk=pk, batch_size=2000)
+        # Declare every column's type: sqlite-utils otherwise guesses from the first
+        # batch, and a column blank there (amends_contribution_id) becomes TEXT.
+        db[table].insert_all(records, pk=pk, batch_size=2000, columns=sqlite_types(df))
         for cols in INDEXES.get(table, []):
             db[table].create_index(cols, if_not_exists=True)
         log.info("table", name=table, rows=len(df))
@@ -190,7 +208,8 @@ def build_metadata() -> None:
                         "sql": (
                             "SELECT contributor_name_std, is_organization, COUNT(*) AS gifts, "
                             "SUM(amount) AS total, COUNT(DISTINCT committee_number) AS committees "
-                            "FROM contributions WHERE NOT is_anonymous AND NOT is_from_candidate "
+                            "FROM contributions WHERE NOT is_anonymous AND contributor_name <> 'Anonymous' "
+                            "AND NOT is_from_candidate "
                             "AND contribution_type IN ('Monetary', 'In-Kind') "
                             "GROUP BY contributor_name_std, is_organization ORDER BY total DESC LIMIT 100"
                         ),

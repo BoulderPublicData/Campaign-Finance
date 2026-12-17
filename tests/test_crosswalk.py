@@ -109,9 +109,9 @@ def test_built_table_joins_results():
 
 def test_side_won_follows_side():
     x = built()
-    c = x[x.target_kind.eq("candidate") & x.elected.notna()]
-    elected = c.elected.astype(bool)
-    assert (c.side_won.astype(bool) == elected.where(c.side.eq("support"), ~elected)).all()
-    m = x[x.target_kind.eq("measure") & x.passed.notna()]
-    passed = m.passed.astype(bool)
-    assert (m.side_won.astype(bool) == passed.where(m.side.eq("support"), ~passed)).all()
+    sided = x.side.isin(["support", "oppose"])
+    for kind, col in (("candidate", "elected"), ("measure", "passed")):
+        r = x[x.target_kind.eq(kind) & x[col].notna() & sided]
+        won = r[col].astype(bool)
+        assert (r.side_won == won.where(r.side.eq("support"), ~won)).all()
+    assert x.side_won[~sided].isna().all()

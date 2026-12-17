@@ -7,8 +7,8 @@ The exports are not valid CSV in two ways, and both are counted in the
 1. **Split records.** A committee name with a line break in it is not quoted
    as a whole, so the record is split over two lines: one of 2 fields
    (StatementID, the first part of the name) and one of n-1 fields. The two are
-   joined with a space. First seen in 2026 (one committee, 8 contribution and
-   14 expenditure rows on 2026-12-04).
+   joined with a space. First seen in 2026; the counts per export are in
+   ``data/audit/source-repairs.csv``.
 2. **Trailing empty header.** The expenditure exports end their header with an
    empty column name (``...,ExpenditureID,``). It is dropped.
 
@@ -88,8 +88,6 @@ def parse_text(text: str, kind: str, year: int) -> tuple[pd.DataFrame, list[dict
     out, joined, i = [], 0, 0
     while i < len(body):
         r = body[i]
-        if len(r) == n + 1 and r[-1] == "":
-            r = r[:-1]
         if len(r) == 2 and i + 1 < len(body) and len(body[i + 1]) == n - 1:
             r = [r[0], f"{r[1].strip()} {body[i + 1][0].strip()}"] + body[i + 1][1:]
             joined += 1

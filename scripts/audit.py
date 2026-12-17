@@ -18,26 +18,21 @@ import pandas as pd
 from . import config
 
 
+def _cell(col: str, v) -> str:
+    if pd.isna(v):
+        return ""
+    if isinstance(v, float):
+        return f"{v:,.2f}"
+    if isinstance(v, int) and col != "election_year":
+        return f"{v:,}"
+    return str(v)
+
+
 def _md(df: pd.DataFrame) -> str:
     cols = list(df.columns)
     out = ["| " + " | ".join(map(str, cols)) + " |", "|" + "---|" * len(cols)]
     for r in df.itertuples(index=False):
-        out.append(
-            "| "
-            + " | ".join(
-                ""
-                if pd.isna(v)
-                else (
-                    f"{v:,.2f}"
-                    if isinstance(v, float)
-                    else f"{v:,}"
-                    if isinstance(v, int)
-                    else str(v)
-                )
-                for v in r
-            )
-            + " |"
-        )
+        out.append("| " + " | ".join(_cell(col, v) for col, v in zip(cols, r, strict=True)) + " |")
     return "\n".join(out)
 
 
@@ -72,7 +67,7 @@ def main(argv=None) -> int:
     ).reset_index()
     persons = c[~c.is_organization & ~c.is_anonymous]
     nick = (
-        persons.contributor_first_name_std.str.lower()
+        persons.contributor_first_name_std.fillna("").str.lower()
         != persons.contributor_first_name_as_filed.fillna("").str.strip().str.lower()
     )
     nulls = pd.DataFrame(

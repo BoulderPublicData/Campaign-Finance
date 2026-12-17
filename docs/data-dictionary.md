@@ -7,7 +7,8 @@ metadata reads its column descriptions from the tables below.
 
 Conventions:
 
-- Dates are ISO `YYYY-MM-DD`. Money is US dollars with cents. A blank cell is missing.
+- Dates are ISO `YYYY-MM-DD`. Money is US dollars with cents. Booleans are written
+  `True` / `False`. A blank cell is missing.
 - `*_as_filed` columns hold exactly what the filer typed, with spaces trimmed.
   Cleaned columns sit beside them; nothing is overwritten.
 - `election_year` is the year of the city election the committee registered for
@@ -48,7 +49,7 @@ totals. `contributions-as-filed.csv` has the same columns plus `is_superseded` a
 | `election_date` | date | That election's date (first Tuesday after the first Monday of November) |
 | `committee_number` | text | The city's committee ID, `YYYY-TTT-NNN`; `TTT` is the committee type code (§4). Unique within the dataset |
 | `committee_name` | text | One name per committee: the most frequent spelling in the filings |
-| `committee_name_as_filed` | text | The committee name on this row, as the export spells it |
+| `committee_name_as_filed` | text | The committee name on this row, as the export spells it (cleaned as in §7). So far every committee uses one spelling, so it equals `committee_name` |
 | `committee_type` | text | Official Candidate Committee, Unofficial Candidate Committee, Issue Committee, Ballot Measure Committee, or Independent Expenditure Only |
 | `committee_type_code` | text | OCC, UCC, ISC, BMC or IEO, from the committee number |
 | `candidate_name` | text | For candidate committees, the candidate's legal name as the city records it. Ballot spellings are in the crosswalk |
@@ -56,10 +57,10 @@ totals. `contributions-as-filed.csv` has the same columns plus `is_superseded` a
 | `report` | text | Which required report the statement is, e.g. "42nd day before election", "Additional Matching Funds", "30th day after election" |
 | `filing_date` | date | Date the statement was filed |
 | `amended_date` | date | Date the statement was amended, when the city records one |
-| `transaction_date` | date | Date of the contribution |
+| `transaction_date` | date | Date of the contribution, as filed. About 40 rows carry a mistyped year (2115, 1993) and are kept as filed |
 | `days_before_election` | integer | `election_date` minus `transaction_date`; negative after the election |
-| `contribution_id` | integer | The city's ID for this row; unique |
-| `amends_contribution_id` | integer | When this row amends an earlier one, that row's ID |
+| `contribution_id` | integer | The city's ID for this row; unique. Contribution and expenditure IDs are separate sequences that share values |
+| `amends_contribution_id` | integer | When this row amends an earlier one, that row's ID. The amended row is only in the as-filed table |
 | `contributor_last_name_as_filed` | text | Last-name field as filed. Organizations are often typed here, or split across both fields |
 | `contributor_first_name_as_filed` | text | First-name field as filed |
 | `contributor_name` | text | Cleaned display name: "First Last" for a person; the organization's name, joined from both fields without repetition; "Anonymous" |
@@ -67,7 +68,7 @@ totals. `contributions-as-filed.csv` has the same columns plus `is_superseded` a
 | `contributor_first_name_std` | text | Formal given name: nickname mapped (Jim → James), initials and suffixes dropped (§7). Blank for organizations |
 | `contributor_last_name_std` | text | Last name, cleaned, suffixes (Jr, Sr, III …) dropped. Blank for organizations |
 | `is_organization` | boolean | Heuristic: the name looks like a business, group or government (§7) |
-| `is_anonymous` | boolean | The filer marked the gift anonymous |
+| `is_anonymous` | boolean | The filer marked the gift anonymous. A few unmarked rows are named "Anonymous" in `contributor_name` |
 | `is_from_candidate` | boolean | The filer marked the gift as from the candidate (own money) |
 | `contribution_type` | text | Monetary, In-Kind, Loan, or Reimbursement |
 | `amount` | number | Amount in dollars. Negative amounts are refunds or corrections as filed |
@@ -103,15 +104,15 @@ keeps every row, with `is_superseded` and `superseded_by` (the amending row's
 | `report` | text | As in §2; independent expenditures are filed as "Independent Expenditure" |
 | `filing_date` | date | As in §2 |
 | `amended_date` | date | As in §2 (the expenditure export writes "Invalid Date" when there is none; it becomes blank) |
-| `transaction_date` | date | Date of the expenditure |
+| `transaction_date` | date | Date of the expenditure, as filed; about 15 rows carry a mistyped year (2917, 1923) |
 | `days_before_election` | integer | As in §2 |
 | `expenditure_id` | integer | The city's ID for this row; unique |
-| `amends_expenditure_id` | integer | When this row amends an earlier one, that row's ID |
+| `amends_expenditure_id` | integer | As `amends_contribution_id` |
 | `payee_last_name_as_filed` | text | Last-name field as filed; most payees are businesses typed here |
 | `payee_first_name_as_filed` | text | First-name field as filed |
 | `payee_name` | text | Cleaned payee name, both fields joined without repetition |
 | `purpose` | text | Purpose as filed, cleaned of extra spaces |
-| `amount` | number | Amount in dollars |
+| `amount` | number | Amount in dollars. Negative amounts are refunds or corrections as filed |
 
 ### 3a. `expenditures-as-filed.csv`
 
@@ -134,7 +135,7 @@ One row per committee, with totals from the current tables.
 | `committee_name` | text | As in §2 |
 | `committee_type` | text | As in §2 |
 | `committee_type_code` | text | OCC official candidate; UCC unofficial candidate (a slate or endorsing group spending for several candidates); ISC issue committee (through 2018); BMC ballot measure committee (from 2019; the city's new name for issue committees); IEO independent expenditure only |
-| `committee_type_label` | text | The committee type, spelled out from the code |
+| `committee_type_label` | text | The committee type spelled out from the code; the same as `committee_type` |
 | `candidate_name` | text | As in §2 |
 | `n_contributions` | integer | Rows in `contributions.csv` |
 | `contributions_total` | number | Sum of all contribution rows, every type |
@@ -144,7 +145,7 @@ One row per committee, with totals from the current tables.
 | `contributions_reimbursement` | number | Sum of Reimbursement rows |
 | `match_submitted_total` | number | Sum of `match_submitted_amount` |
 | `n_statements_with_contributions` | integer | Statements with at least one contribution row |
-| `first_contribution_date` | date | Earliest `transaction_date` among contributions |
+| `first_contribution_date` | date | Earliest `transaction_date` among contributions. A mistyped year on one row shows here (§2) |
 | `last_contribution_date` | date | Latest `transaction_date` among contributions |
 | `n_expenditures` | integer | Rows in `expenditures.csv` |
 | `expenditures_total` | number | Sum of expenditure rows |
@@ -163,11 +164,8 @@ Slate (UCC) and independent-expenditure (IEO) committees get one `candidate` (or
 `measure`) row per target that a cited source confirms, with a note saying it is a slate
 endorsement or an independent expenditure. Where no source confirms the targets, the
 committee keeps a single `slate`, `independent_expenditure` or `none` row with status
-`unknown`. `scripts/crosswalk.py` rejects a lookup that breaks these rules: a duplicate
-target, an on-ballot candidate row without office or ballot name, a candidate row whose
-side is not support or oppose, an on-ballot measure row without a measure, a target-less
-row whose status is not `unknown`, a medium or low row without a note, or an
-`evidence_url` that is not a URL.
+`unknown`. `scripts/crosswalk.py` rejects a lookup row that breaks these rules (see
+`row_problems` there).
 
 **Summing money by target double-counts.** A committee's totals belong to the committee,
 not to any one of its targets. Adding `committees.csv` totals over crosswalk rows counts a
@@ -185,7 +183,7 @@ need money per candidate or measure.
 | `office` | text | council or mayor, for candidates |
 | `candidate_name_ballot` | text | The candidate's name as printed on the ballot (the Statement of Votes spelling) |
 | `measure` | text | Ballot measure letter or number, e.g. 2K or 300. Letters repeat across years: join on `election_year` too |
-| `contest` | text | The contest's title in the Statement of Votes |
+| `contest` | text | The contest's title in the Statement of Votes, as printed there |
 | `side` | text | support, oppose, or multiple/unknown |
 | `status` | text | on_ballot; did_not_qualify (an initiative that never made the ballot); not_on_ballot (a candidate committee with no candidate on the ballot); unknown |
 | `votes` | integer | The candidate's votes: the precinct total for council, the final round for mayor (ranked-choice) |
@@ -214,7 +212,7 @@ not in the exports and so are not here.
 | `committee_name` | text | As in §2 |
 | `report` | text | As in §2 |
 | `filing_date` | date | As in §2 |
-| `date_submitted` | text | Submission time printed on the report page |
+| `date_submitted` | text | Submission date and time printed on the report page. The date is `filing_date`; the time reads 00:00:00 where the page gives none (every report before 2021) |
 | `n_contributions` | integer | Contribution rows on the statement, as filed |
 | `n_expenditures` | integer | Expenditure rows on the statement, as filed |
 | `contributions_rows_total` | number | Sum of the statement's contribution rows, as filed |
@@ -228,7 +226,7 @@ not in the exports and so are not here.
 | `reported_matching_funds_received` | number | The report's "Total Matching Funds Received" (Balance section) |
 | `reported_new_total_contributions` | number | The report's running "New Total" of contributions |
 | `reported_new_total_expenditures` | number | The report's running "New Total" of expenditures |
-| `has_summary` | boolean | The report has a summary (independent-expenditure reports do not) |
+| `has_summary` | boolean | The report has a "This Statement" summary. Reports from independent-expenditure-only (IEO) committees do not |
 | `rows_reconcile` | boolean | The report lists exactly the statement's (ID, amount) pairs in the exports |
 | `totals_reconcile` | boolean | "This Statement" equals the as-filed row sums; blank without a summary |
 
@@ -260,9 +258,10 @@ not in the exports and so are not here.
 
 An amending row carries the ID of the row it amends. The current tables drop the
 amended (superseded) row and keep the amending row, with one exception: when the
-amending amount is the exact negative of the amended amount, the filer was cancelling
-the row, so both are dropped. `data/audit/amendments.csv` lists every amendment and its
-treatment. There are 9 in all, 2015-2026.
+amending amount is the exact negative of the amended amount, the filer was canceling
+the row, so both are dropped. An amending row that is itself amended is dropped too, so
+in a chain only the last row can remain. `data/audit/amendments.csv` lists every
+amendment and its treatment. There are 9 in all, 2015-2026.
 
 The city's report summaries add amended and amending rows alike, so the statement
 checks in `statements.csv` compare the reports with the **as-filed** tables.

@@ -36,14 +36,6 @@ from .parsers import city_export
 
 log = get_logger(__name__)
 
-TYPE_CODES = {
-    "OCC": "Official Candidate Committee",
-    "UCC": "Unofficial Candidate Committee",
-    "ISC": "Issue Committee",
-    "BMC": "Ballot Measure Committee",
-    "IEO": "Independent Expenditure Only",
-}
-
 
 def money(s: pd.Series) -> pd.Series:
     t = s.fillna("").str.replace(r"[$,\s]", "", regex=True)
@@ -141,20 +133,24 @@ def expenditures_frame(raw: pd.DataFrame, year: int) -> pd.DataFrame:
 def resolve_amendments(df: pd.DataFrame, id_col: str, amends_col: str, kind: str):
     """Flag superseded rows and drop them (and reversal pairs) for the current view.
 
+    Every amended row is dropped. The amending row is kept, unless it is the exact
+    negative of the row it amends (a reversal: both go) or is itself amended. So in
+    a chain A <- B <- C only C can remain, and A <- B <- -B leaves nothing.
+
     Returns (as_filed, current, log rows)."""
     df = df.copy()
     links = df.loc[df[amends_col].notna(), [id_col, amends_col, "amount"]]
-    by_id = df.set_index(id_col)["amount"]
+    rows = df.set_index(id_col)
     superseded_by = dict(zip(links[amends_col], links[id_col], strict=True))
     df["is_superseded"] = df[id_col].isin(superseded_by.keys())
     df["superseded_by"] = df[id_col].map(superseded_by).astype("Int64")
     reversal_ids, log_rows = set(), []
     for new_id, old_id, amt in links.itertuples(index=False):
-        old_amt = by_id.get(old_id, np.nan)
+        old_amt = rows.amount.get(old_id, np.nan)
         is_rev = bool(pd.notna(old_amt) and old_amt != 0 and round(amt + old_amt, 2) == 0)
         if is_rev:
             reversal_ids.add(new_id)
-        row = df[df[id_col] == new_id].iloc[0]
+        row = rows.loc[new_id]
         log_rows.append(
             dict(
                 kind=kind,
@@ -226,8 +222,8 @@ def committees_table(c: pd.DataFrame, e: pd.DataFrame, names_map: dict[str, str]
         last_expenditure_date=("transaction_date", "max"),
     )
     t = meta.set_index(keys).join(agg_c).join(ct).join(agg_e).reset_index()
-    t.insert(2, "committee_name", t.committee_number.map(names_map))
-    t.insert(5, "committee_type_label", t.committee_type_code.map(TYPE_CODES))
+    t["committee_name"] = t.committee_number.map(names_map)
+    t["committee_type_label"] = t.committee_type_code.map(schema.TYPE_CODES)
     for col in (
         "contributions_monetary",
         "contributions_in_kind",

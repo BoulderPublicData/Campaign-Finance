@@ -10,8 +10,7 @@ the output beside the cleaned columns (docs/data-dictionary.md §2).
   and title-cases a part typed in all lower or all upper case
   (``marsh`` → ``Marsh``, ``HEALTHIER COLORADO`` → ``Healthier Colorado``).
   Mixed case is kept as typed (``McKinnon``, ``deVries``).
-- ``is_organization``: a keyword rule (from the Charting Boulder donor
-  pipeline, extended for words seen in these filings), plus the hand-checked
+- ``is_organization``: a keyword rule, plus the hand-checked
   overrides in ``data/lookups/organization-overrides.csv``. It is a heuristic:
   see the data dictionary's caveats.
 - ``first_name_std``: the formal given name for a person. With initials and
@@ -32,11 +31,9 @@ from . import config
 
 SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "md", "phd", "esq", "dds", "cpa"}
 
-# Words that mark a name as an organization. The first group is from the
-# Charting Boulder donor pipeline; the second was added for names seen in the
-# 2015-2026 city filings. "church" and "house" are left out on purpose: both
-# are common surnames here (see organization-overrides.csv for the few
-# organizations they would have caught).
+# Words that mark a name as an organization. "church" and "house" are left out on
+# purpose: both are common surnames here (see organization-overrides.csv for the
+# few organizations they would have caught).
 ORG_WORDS = re.compile(
     r"\b("
     r"llc|inc|corp|co|company|ltd|lp|llp|pc|p\.c|group|associates|partners|properties|"
@@ -87,6 +84,17 @@ ACRONYMS = {
     "PHD",
     "CPA",
     "DDS",
+    # organizations and vendors seen in these filings
+    "BETC",
+    "CKZ",
+    "DWBC",
+    "EAA",
+    "LJD",
+    "NGP",
+    "NOBO",
+    "RCV",
+    "SOS",
+    "USPS",
 }
 
 

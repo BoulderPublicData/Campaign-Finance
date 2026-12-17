@@ -8,9 +8,10 @@ the statement level. See AGENTS.md §2.5.
 |---|---:|---:|---|
 | Statement reports downloaded | 1,274 | 1,274 | every statement in the exports has its report page |
 | Statements whose rows match the report | 1,274 | 1,274 | 0 row differences (statement-row-differences.csv) |
-| Statements whose totals match the report summary | 1,236 | 1,236 | 38 reports have no summary (independent expenditures) |
+| Statements whose totals match the report summary | 1,236 | 1,236 | 38 reports have no summary |
+| Reports without a summary are independent-expenditure reports | 38 | 38 |  |
 | Statements whose matching total matches 'To Be Matched' | 717 | 717 |  |
-| Amendment arithmetic (as filed − current = dropped rows) | 2 | 2 |  |
+| Rows dropped from the current tables = amendments.csv | 2 | 2 |  |
 
 ## By election year (as filed)
 

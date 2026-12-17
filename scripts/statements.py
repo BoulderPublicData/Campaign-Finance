@@ -59,7 +59,7 @@ def build() -> tuple[pd.DataFrame, pd.DataFrame]:
             ]
         ]
         .groupby(keys)
-        .agg(lambda s: s.dropna().iloc[0] if s.notna().any() else np.nan)
+        .first()
         .reset_index()
     )
     ca = c.groupby(keys).agg(

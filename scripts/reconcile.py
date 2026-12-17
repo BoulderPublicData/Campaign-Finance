@@ -12,9 +12,12 @@ Checks, at the grain the tables are published (AGENTS.md §2.5):
    expenditures equal the sums of the as-filed rows. 0 mismatches expected.
 3. **Matching** — the report's "To Be Matched" equals the sum of
    ``match_submitted_amount``. 0 mismatches expected.
-4. **Amendments** — as-filed totals minus current totals equals the net
-   effect of the rows dropped in ``data/audit/amendments.csv``.
+4. **Amendments** — the rows missing from the current tables are exactly the
+   amended rows and reversals listed in ``data/audit/amendments.csv``.
 5. **Coverage** — every statement in the exports has a downloaded report.
+6. **Summaries** — every report without a "This Statement" summary is an
+   independent-expenditure report, so a layout the parser does not know
+   cannot skip check 2 unnoticed.
 
 Reads ``data/audit/statements-reconciliation.csv`` (from ``scripts.statements``).
 """
@@ -60,7 +63,16 @@ def run() -> tuple[list[tuple[str, int, int, str]], pd.DataFrame]:
             "Statements whose totals match the report summary",
             int(tot.sum()),
             len(tot),
-            f"{int(t.has_summary.eq(False).sum())} reports have no summary (independent expenditures)",
+            f"{int(t.has_summary.eq(False).sum())} reports have no summary",
+        )
+    )
+    no_summary = t[t.has_summary.eq(False)]
+    results.append(
+        (
+            "Reports without a summary are independent-expenditure reports",
+            int(no_summary.committee_number.str.contains("-IEO-").sum()),
+            len(no_summary),
+            "",
         )
     )
     mat = t.match_reconcile.dropna().astype(bool)
@@ -68,19 +80,16 @@ def run() -> tuple[list[tuple[str, int, int, str]], pd.DataFrame]:
         ("Statements whose matching total matches 'To Be Matched'", int(mat.sum()), len(mat), "")
     )
 
-    # amendments: as-filed minus current = the net of dropped rows
-    ok_amend, n_amend = 0, 0
-    for kind in ("contributions", "expenditures"):
-        filed = pd.read_csv(config.DATASET / f"{kind}-as-filed.csv")
-        cur = pd.read_csv(config.DATASET / f"{kind}.csv")
-        idc = "contribution_id" if kind == "contributions" else "expenditure_id"
-        dropped = filed[~filed[idc].isin(cur[idc])]
-        n_amend += 1
-        if abs((filed.amount.sum() - cur.amount.sum()) - dropped.amount.sum()) < 0.005:
-            ok_amend += 1
-    results.append(
-        ("Amendment arithmetic (as filed − current = dropped rows)", ok_amend, n_amend, "")
-    )
+    # amendments: the dropped rows are exactly the amended rows and the reversals
+    amend = pd.read_csv(config.AUDIT / "amendments.csv")
+    ok_amend = 0
+    for kind, idc in (("contributions", "contribution_id"), ("expenditures", "expenditure_id")):
+        filed = pd.read_csv(config.DATASET / f"{kind}-as-filed.csv", usecols=[idc])
+        cur = pd.read_csv(config.DATASET / f"{kind}.csv", usecols=[idc])
+        a = amend[amend.kind == kind]
+        expected = set(a.amended_id) | set(a.amending_id[a.treatment.str.startswith("reversal")])
+        ok_amend += set(filed[idc]) - set(cur[idc]) == expected
+    results.append(("Rows dropped from the current tables = amendments.csv", ok_amend, 2, ""))
 
     by_year = (
         t.groupby("election_year")
