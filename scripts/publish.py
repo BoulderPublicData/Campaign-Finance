@@ -116,10 +116,9 @@ def build_db() -> None:
     db.create_view(
         "contributions_with_committee",
         """
-        SELECT c.*, k.committee_type_label, x.target_kind, x.office, x.candidate_name_ballot,
+        SELECT c.*, x.target_kind, x.office, x.candidate_name_ballot,
                x.measure, x.side, x.side_won
         FROM contributions c
-        JOIN committees k USING (committee_number)
         LEFT JOIN committee_crosswalk x
           ON x.committee_number = c.committee_number AND x.target_kind IN ('candidate', 'measure')
          AND (SELECT COUNT(*) FROM committee_crosswalk x2
@@ -130,7 +129,7 @@ def build_db() -> None:
     db.create_view(
         "committee_results",
         """
-        SELECT k.election_year, k.committee_number, k.committee_name, k.committee_type_label,
+        SELECT k.election_year, k.committee_number, k.committee_name, k.committee_type,
                x.target_kind, x.office, x.candidate_name_ballot, x.measure, x.side, x.votes,
                x.elected, x.passed, x.side_won, k.contributions_total, k.expenditures_total
         FROM committees k LEFT JOIN committee_crosswalk x USING (committee_number)
@@ -153,9 +152,9 @@ def build_metadata() -> None:
             "is_from_candidate",
         ],
         "expenditures": ["election_year", "committee_type", "report"],
-        "committees": ["election_year", "committee_type_label"],
+        "committees": ["election_year", "committee_type"],
         "committee_crosswalk": ["election_year", "target_kind", "side", "status", "confidence"],
-        "statements": ["election_year", "report", "rows_reconcile", "totals_reconcile"],
+        "statements": ["election_year", "report", "has_summary"],
     }
     titles = {
         "contributions": "Contributions (current: amended rows resolved)",
@@ -163,7 +162,7 @@ def build_metadata() -> None:
         "contributions_as_filed": "Contributions as filed (every row, amendments flagged)",
         "expenditures_as_filed": "Expenditures as filed (every row, amendments flagged)",
         "committees": "Committees, with totals",
-        "statements": "Filed statements, reconciled with the city's reports",
+        "statements": "Filed statements, with the city's summary totals",
         "committee_crosswalk": "What each committee campaigned on, with results",
         "provenance": "Source files",
     }
@@ -197,7 +196,7 @@ def build_metadata() -> None:
                     "raised_by_committee": {
                         "title": "Raised and spent by committee, one election year",
                         "sql": (
-                            "SELECT committee_name, committee_type_label, contributions_total, "
+                            "SELECT committee_name, committee_type, contributions_total, "
                             "expenditures_total FROM committees WHERE election_year = :year "
                             "ORDER BY contributions_total DESC"
                         ),
@@ -244,7 +243,7 @@ def build_metadata() -> None:
                             "contributions_total, expenditures_total, "
                             "ROUND(expenditures_total / NULLIF(votes, 0), 2) AS spent_per_vote "
                             "FROM committee_results WHERE target_kind = 'candidate' "
-                            "AND committee_type_label = 'Official Candidate Committee' "
+                            "AND committee_type = 'Official Candidate Committee' "
                             "ORDER BY election_year DESC, office, votes DESC"
                         ),
                     },

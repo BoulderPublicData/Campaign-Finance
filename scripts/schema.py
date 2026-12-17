@@ -15,21 +15,19 @@ COMMON = [
     "election_date",
     "committee_number",
     "committee_name",
-    "committee_name_as_filed",
     "committee_type",
     "committee_type_code",
     "candidate_name",
     "statement_id",
     "report",
     "filing_date",
-    "amended_date",
     "transaction_date",
+    "transaction_date_as_filed",
     "days_before_election",
 ]
 
 CONTRIBUTION_COLUMNS = COMMON + [
     "contribution_id",
-    "amends_contribution_id",
     "contributor_last_name_as_filed",
     "contributor_first_name_as_filed",
     "contributor_name",
@@ -47,7 +45,6 @@ CONTRIBUTION_COLUMNS = COMMON + [
 
 EXPENDITURE_COLUMNS = COMMON + [
     "expenditure_id",
-    "amends_expenditure_id",
     "payee_last_name_as_filed",
     "payee_first_name_as_filed",
     "payee_name",
@@ -62,7 +59,6 @@ COMMITTEE_COLUMNS = [
     "committee_name",
     "committee_type",
     "committee_type_code",
-    "committee_type_label",
     "candidate_name",
     "n_contributions",
     "contributions_total",
@@ -87,9 +83,10 @@ STATEMENT_COLUMNS = [
     "committee_name",
     "report",
     "filing_date",
+    "amended_date",
     "date_submitted",
-    "n_contributions",
-    "n_expenditures",
+    "n_contribution_rows",
+    "n_expenditure_rows",
     "contributions_rows_total",
     "expenditures_rows_total",
     "reported_contributions",
@@ -102,9 +99,11 @@ STATEMENT_COLUMNS = [
     "reported_new_total_contributions",
     "reported_new_total_expenditures",
     "has_summary",
-    "rows_reconcile",
-    "totals_reconcile",
 ]
+
+# The as-filed tables add the amendment links to the current tables' columns.
+CONTRIBUTION_FILED_COLUMNS = CONTRIBUTION_COLUMNS + ["amends_contribution_id", "superseded_by"]
+EXPENDITURE_FILED_COLUMNS = EXPENDITURE_COLUMNS + ["amends_expenditure_id", "superseded_by"]
 
 CONTRIBUTION_TYPES = ["Monetary", "In-Kind", "Loan", "Reimbursement"]
 TYPE_CODES = {

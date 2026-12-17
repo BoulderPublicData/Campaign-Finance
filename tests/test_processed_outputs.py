@@ -20,7 +20,7 @@ def test_ids_unique_and_current_is_subset_of_as_filed():
         cur, filed = load(kind), load(f"{kind}-as-filed")
         assert cur[idc].is_unique and filed[idc].is_unique
         assert set(cur[idc]) <= set(filed[idc])
-        assert not filed[filed.is_superseded][idc].isin(cur[idc]).any()
+        assert not filed[filed.superseded_by.notna()][idc].isin(cur[idc]).any()
 
 
 def test_committee_totals_equal_row_sums():
@@ -37,9 +37,19 @@ def test_every_year_present():
 
 
 def test_statements_reconcile():
-    s = load("statements")
+    s = pd.read_csv(config.AUDIT / "statements-reconciliation.csv")
     assert s.rows_reconcile.dropna().astype(bool).all()
     assert s.totals_reconcile.dropna().astype(bool).all()
+
+
+def test_mistyped_dates_are_blank_but_kept_as_filed():
+    for kind in ("contributions", "expenditures"):
+        f = load(kind)
+        assert f.transaction_date_as_filed.notna().all()
+        kept = f.transaction_date.notna()
+        assert (f.transaction_date[kept] == f.transaction_date_as_filed[kept]).all()
+        assert f.days_before_election.isna().eq(~kept).all()
+        assert f.days_before_election.dropna().between(-2 * 365, 3 * 365).all()
 
 
 def test_crosswalk_covers_every_committee():

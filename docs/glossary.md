@@ -3,10 +3,10 @@
 Plain-language meanings of the terms used in this dataset. Column-level definitions are
 in [the data dictionary](data-dictionary.md).
 
-**Amendment.** A row that corrects an earlier row. The city keeps both and links them
-(`amends_contribution_id`, `amends_expenditure_id`). The current tables keep only the
-latest version (or neither, when the amendment cancels the row); the as-filed tables
-keep both (data dictionary §8).
+**Amendment.** A row that corrects an earlier row. The city keeps both and links them.
+The current tables keep only the latest version (or neither, when the amendment cancels
+the row); the as-filed tables keep both, linked by `amends_*_id` and `superseded_by`
+(data dictionary §8).
 
 **Ballot measure committee (BMC).** A committee that raises or spends money to support or
 oppose a city ballot measure. The city's name for issue committees from 2019 on.

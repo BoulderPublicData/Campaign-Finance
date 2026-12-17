@@ -115,3 +115,15 @@ def test_side_won_follows_side():
         won = r[col].astype(bool)
         assert (r.side_won == won.where(r.side.eq("support"), ~won)).all()
     assert x.side_won[~sided].isna().all()
+
+
+def test_ranked_choice_mayors_keep_their_last_round_votes():
+    cand, _ = crosswalk.outcomes()
+    m = cand[(cand.office == "mayor") & (cand.election_year == 2023)].set_index("option")
+    assert m.loc["Nicole Speer", "votes"] == 6369  # eliminated in round 2, not 0
+    assert m["rank"].to_dict() == {
+        "Aaron Brockett": 1,
+        "Bob Yates": 2,
+        "Nicole Speer": 3,
+        "Paul Tweedlie": 4,
+    }

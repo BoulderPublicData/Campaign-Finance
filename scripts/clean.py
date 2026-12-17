@@ -7,8 +7,8 @@ Build the published tables from the city exports.
 Writes to ``data/processed/campaign-finance/``:
 
 - ``contributions-as-filed.csv`` / ``expenditures-as-filed.csv`` — every row
-  the city publishes, typed and cleaned, with ``is_superseded`` and
-  ``superseded_by`` from the amendment links;
+  the city publishes, typed and cleaned, with the amendment links
+  (``amends_*_id``, ``superseded_by``);
 - ``contributions.csv`` / ``expenditures.csv`` — the current view: rows
   replaced by an amendment are dropped, and so are reversal pairs (an
   amendment whose amount is the exact negative of the row it amends; both
@@ -35,6 +35,14 @@ from .logging_setup import get_logger
 from .parsers import city_export
 
 log = get_logger(__name__)
+
+# A transaction dated outside this window around election day, or long after the
+# statement it is on was filed, has a mistyped year (2917, 1923, 2027 on a 2026
+# report): its date is kept in transaction_date_as_filed and blanked in
+# transaction_date and days_before_election.
+MAX_DAYS_BEFORE_ELECTION = 3 * 365
+MAX_DAYS_AFTER_ELECTION = 2 * 365
+MAX_DAYS_AFTER_FILING = 180
 
 
 def money(s: pd.Series) -> pd.Series:
@@ -73,16 +81,31 @@ def _common(df: pd.DataFrame, year: int) -> pd.DataFrame:
             "statement_id": as_int(df.StatementID),
             "report": df.OfficialFiling.str.strip(),
             "filing_date": iso_date(df.FilingDate),
-            "amended_date": iso_date(df.AmendedDate),
-            "transaction_date": iso_date(df.TransactionDate),
+            "transaction_date_as_filed": iso_date(df.TransactionDate),
         }
     )
     out["committee_type_code"] = out.committee_number.str.extract(r"^\d{4}-([A-Z]{3})-")[0]
-    td = pd.to_datetime(out.transaction_date)
-    out["days_before_election"] = (pd.Timestamp(config.election_date(year)) - td).dt.days.astype(
-        "Int64"
-    )
+    filed = pd.to_datetime(out.transaction_date_as_filed)
+    days = (pd.Timestamp(config.election_date(year)) - filed).dt.days
+    late = (filed - pd.to_datetime(out.filing_date)).dt.days > MAX_DAYS_AFTER_FILING
+    ok = days.between(-MAX_DAYS_AFTER_ELECTION, MAX_DAYS_BEFORE_ELECTION) & ~late
+    out["transaction_date"] = out.transaction_date_as_filed.where(ok)
+    out["days_before_election"] = days.where(ok).astype("Int64")
     return out
+
+
+def statement_amended_dates(years: list[int]) -> pd.Series:
+    """statement_id → the date the city records the statement as amended (rarely set)."""
+    parts = []
+    for y in years:
+        for kind in city_export.COLUMNS:
+            raw, _ = city_export.read(y, kind)
+            parts.append(
+                pd.DataFrame(
+                    {"statement_id": as_int(raw.StatementID), "d": iso_date(raw.AmendedDate)}
+                )
+            )
+    return pd.concat(parts).dropna().groupby("statement_id").d.max().rename("amended_date")
 
 
 def contributions_frame(raw: pd.DataFrame, year: int) -> pd.DataFrame:
@@ -223,7 +246,6 @@ def committees_table(c: pd.DataFrame, e: pd.DataFrame, names_map: dict[str, str]
     )
     t = meta.set_index(keys).join(agg_c).join(ct).join(agg_e).reset_index()
     t["committee_name"] = t.committee_number.map(names_map)
-    t["committee_type_label"] = t.committee_type_code.map(schema.TYPE_CODES)
     for col in (
         "contributions_monetary",
         "contributions_in_kind",
@@ -266,7 +288,7 @@ def build(years: list[int]) -> dict[str, pd.DataFrame]:
                     retrieved_at=m.get("retrieved_at"),
                     checked_at=m.get("checked_at"),
                     sha256=m.get("sha256"),
-                    rows=len(raw),
+                    n_rows=len(raw),
                     repairs="; ".join(f"{r['repair']} ({r['rows']})" for r in rep) or None,
                 )
             )
@@ -281,13 +303,9 @@ def build(years: list[int]) -> dict[str, pd.DataFrame]:
         e_all, "expenditure_id", "amends_expenditure_id", "expenditures"
     )
     out = {
-        "contributions-as-filed": c_filed[
-            schema.CONTRIBUTION_COLUMNS + ["is_superseded", "superseded_by"]
-        ],
+        "contributions-as-filed": c_filed[schema.CONTRIBUTION_FILED_COLUMNS],
         "contributions": c_cur[schema.CONTRIBUTION_COLUMNS],
-        "expenditures-as-filed": e_filed[
-            schema.EXPENDITURE_COLUMNS + ["is_superseded", "superseded_by"]
-        ],
+        "expenditures-as-filed": e_filed[schema.EXPENDITURE_FILED_COLUMNS],
         "expenditures": e_cur[schema.EXPENDITURE_COLUMNS],
         "committees": committees_table(c_cur, e_cur, names_map),
         "provenance": pd.DataFrame(prov),

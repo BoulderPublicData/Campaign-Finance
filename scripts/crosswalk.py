@@ -68,21 +68,31 @@ def refresh_results() -> pd.DataFrame:
             ["measure", "recall"]
         ) | s.candidate_or_option.str.lower().isin(["yes", "no"])
         cand = s[~is_measure & s.contest.str.contains(r"(?i)council|mayor", regex=True)].copy()
+        # Ranked-choice rows are "Name | Round k" (votes moved in round k) and
+        # "Name | Final"; the running tally after round k is the sum of rounds 1..k.
+        cand["round"] = pd.to_numeric(cand.candidate_or_option.str.extract(r"\| Round (\d+)$")[0])
         rcv = cand.contest_type.eq("ranked_choice")
-        cand = cand[~rcv | cand.candidate_or_option.str.endswith("| Final")]
+        cand = cand[~rcv | cand["round"].notna()]
         cand["option"] = (
-            cand.candidate_or_option.str.replace(r" \| Final$", "", regex=True)
+            cand.candidate_or_option.str.replace(r" \| (Final|Round \d+)$", "", regex=True)
             .str.replace(" ", " ")
             .str.strip()
         )
         for (contest, opt), g in cand.groupby(["contest", "option"]):
+            last_round = None
+            if g["round"].notna().any():
+                tally = g.groupby("round").votes.sum().sort_index().cumsum()
+                votes, last_round = tally.max(), int(tally[tally > 0].index.max())
+            else:
+                votes = g.votes.sum()
             rows.append(
                 dict(
                     election_year=y,
                     contest=contest,
                     office="mayor" if "mayor" in contest.lower() else "council",
                     option=opt,
-                    votes=int(g.votes.sum()),
+                    votes=int(votes),
+                    last_round=last_round,
                     source_file=name,
                 )
             )
@@ -100,7 +110,7 @@ def refresh_results() -> pd.DataFrame:
                     source_file=name,
                 )
             )
-    out = pd.DataFrame(rows)
+    out = pd.DataFrame(rows).astype({"last_round": "Int64"})
     out.insert(len(out.columns), "election_results_commit", ELECTION_RESULTS_COMMIT)
     out.to_csv(RESULTS, index=False, lineterminator="\n")
     log.info("wrote", file=str(config.display_path(RESULTS)), rows=len(out))
@@ -111,9 +121,11 @@ def outcomes() -> tuple[pd.DataFrame, pd.DataFrame]:
     r = pd.read_csv(RESULTS, dtype={"measure": str})
     seats = pd.read_csv(SEATS, keep_default_na=False)
     cand = r[r.office.isin(["council", "mayor"])].copy()
+    # Ranked-choice: a candidate who lasted more rounds places higher; then by votes.
+    key = cand.last_round.fillna(0) * 10**9 + cand.votes
     cand["rank"] = (
-        cand.groupby(["election_year", "office"])
-        .votes.rank(ascending=False, method="min")
+        key.groupby([cand.election_year, cand.office])
+        .rank(ascending=False, method="min")
         .astype(int)
     )
     cand = cand.merge(

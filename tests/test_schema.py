@@ -35,8 +35,7 @@ def test_processed_headers_match_schema():
         if p.exists():
             assert p.read_text().splitlines()[0].split(",") == cols
     for csv, cols in (
-        ("contributions-as-filed.csv", schema.CONTRIBUTION_COLUMNS),
-        ("expenditures-as-filed.csv", schema.EXPENDITURE_COLUMNS),
+        ("contributions-as-filed.csv", schema.CONTRIBUTION_FILED_COLUMNS),
+        ("expenditures-as-filed.csv", schema.EXPENDITURE_FILED_COLUMNS),
     ):
-        header = (config.DATASET / csv).read_text().splitlines()[0].split(",")
-        assert header == cols + ["is_superseded", "superseded_by"]
+        assert (config.DATASET / csv).read_text().splitlines()[0].split(",") == cols

@@ -84,6 +84,8 @@ raised for it and $1.15 million against. Data were last refreshed on 2026-12-15,
   `contribution_type` and `is_from_candidate` for money raised from others.
 - **Names are cleaned, not deduplicated** (data dictionary §7).
 - **`is_organization` is a heuristic**, about 3 percent of rows.
+- **About 60 transaction dates have a mistyped year** (2917, 1923). `transaction_date` is
+  blank for them; the filed date is in `transaction_date_as_filed`.
 - **No addresses, occupations or employers.** The city's exports have none for any year.
 - **The crosswalk is hand-checked research.** Each row has a confidence and, where it
   is not obvious from the committee's name, a source. Slate and independent-expenditure
